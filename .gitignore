@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+.python-version
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+deploy/seaweedfs/s3.json
+
+# Downloaded datasets & raw archives (NEVER commit datasets)
+/data/
+bench/data/cache/
+bench/data/raw/
+*.parquet
+*.feather
+*.csv.gz
+*.txt.gz
+*.jsonl.gz
+
+# Docker / local service volumes
+volumes/
+pgdata/
+seaweedfs-data/
+prometheus-data/
+grafana-data/
+
+# Jupyter notebooks & checkpoints
+.ipynb_checkpoints/
+notebooks/.virtual_documents/
+
+# Temporary files & logs
+*.log
+*.tmp
+*.bak
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
