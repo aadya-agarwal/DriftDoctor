@@ -1,0 +1,428 @@
+{
+  "suite": "eval_final_extended",
+  "commit_hash": "c51bad2e480cafbfacff0498b4a13a4c86634cce",
+  "include_extended_families": true,
+  "freeze": {
+    "present": true,
+    "verified": true,
+    "frozen_at_utc": "2026-12-23T14:26:09.833653+00:00",
+    "n_files": 30
+  },
+  "summary": {
+    "n_scenarios": 30,
+    "detection_recall": {
+      "k": 17,
+      "n": 20,
+      "rate": 0.85,
+      "ci_lo": 0.6395811352592431,
+      "ci_hi": 0.9476312541037835
+    },
+    "fpr_genuine": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.2775327998628892
+    },
+    "family_acc": {
+      "k": 15,
+      "n": 20,
+      "rate": 0.75,
+      "ci_lo": 0.531299122381256,
+      "ci_hi": 0.8881382985923343
+    },
+    "param_acc": {
+      "k": 15,
+      "n": 20,
+      "rate": 0.75,
+      "ci_lo": 0.531299122381256,
+      "ci_hi": 0.8881382985923343
+    },
+    "verdict_acc": {
+      "k": 25,
+      "n": 30,
+      "rate": 0.8333333333333334,
+      "ci_lo": 0.6643564949358397,
+      "ci_hi": 0.9266345762815146
+    },
+    "genuine_accept": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci_lo": 0.7224672001371107,
+      "ci_hi": 0.9999999999999999
+    },
+    "r6_precision": {
+      "k": 17,
+      "n": 17,
+      "rate": 1.0,
+      "ci_lo": 0.8156818649911483,
+      "ci_hi": 1.0
+    },
+    "leaked_overall": {
+      "k": 7750,
+      "n": 28965,
+      "rate": 0.2675643017434835,
+      "ci_lo": 0.26249724783876943,
+      "ci_hi": 0.2726930006514732
+    },
+    "leaked_headerless": {
+      "k": 4811,
+      "n": 7622,
+      "rate": 0.6311991603253739,
+      "ci_lo": 0.6203039925516474,
+      "ci_hi": 0.6419621469688157
+    },
+    "false_hold_overall": {
+      "k": 218941,
+      "n": 463910,
+      "rate": 0.47194714492035095,
+      "ci_lo": 0.47051084684766425,
+      "ci_hi": 0.4733839075788205
+    },
+    "false_hold_genuine": {
+      "k": 40,
+      "n": 100000,
+      "rate": 0.0004,
+      "ci_lo": 0.00029378225695889733,
+      "ci_hi": 0.000544600125134076
+    },
+    "false_hold_intel_lab": {
+      "k": 218781,
+      "n": 241655,
+      "rate": 0.9053443959363555,
+      "ci_lo": 0.904170784318277,
+      "ci_hi": 0.9065051206780773
+    },
+    "remediation_precision": {
+      "k": 4982,
+      "n": 4982,
+      "rate": 1.0,
+      "ci_lo": 0.9992295264796481,
+      "ci_hi": 1.0
+    },
+    "escalation_rate": {
+      "k": 1158,
+      "n": 1160,
+      "rate": 0.9982758620689656,
+      "ci_lo": 0.9937353820593382,
+      "ci_hi": 0.9995270517874164
+    },
+    "ece_raw": 0.4263049821425367,
+    "brier_raw": 0.3599456667863152,
+    "ece_cal": 0.44759100646416183,
+    "brier_cal": 0.37691813695594667,
+    "bins_raw": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 13,
+        "conf": 0.10000000000000002,
+        "acc": 0.7692307692307693
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 1,
+        "conf": 0.2463043478260869,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 3,
+        "conf": 0.3321851973001951,
+        "acc": 0.6666666666666666
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 2,
+        "conf": 0.520261878743904,
+        "acc": 0.5
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "n": 3,
+        "conf": 0.6215604278612819,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "n": 3,
+        "conf": 0.7564865875412511,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 1,
+        "conf": 0.8943733072774346,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "n": 4,
+        "conf": 0.92,
+        "acc": 1.0
+      }
+    ],
+    "bins_cal": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 11,
+        "conf": 0.1,
+        "acc": 0.7272727272727273
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 6,
+        "conf": 0.2879153439153439,
+        "acc": 0.8333333333333334
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 7,
+        "conf": 0.44444444444444453,
+        "acc": 0.8571428571428571
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "n": 1,
+        "conf": 0.6336666314719701,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "n": 5,
+        "conf": 1.0,
+        "acc": 1.0
+      }
+    ],
+    "operator_eps": 3399.4256513868745,
+    "total_runtime_s": 144.98772750006174,
+    "delay_recs_med": 298.0,
+    "delay_recs_p95": 1294.0,
+    "delay_secs_med": 609.0,
+    "delay_secs_p95": 1200.0,
+    "ttd_med_records": 1243.0,
+    "ttdiag_med_records": 1343.0,
+    "ttr_med_records": 1243.0,
+    "failures": [
+      {
+        "scenario_id": "ext_lab_sentinel_0_hum_m36",
+        "dataset": "intel_lab",
+        "family": "sentinel_injection",
+        "reason": "missed_detection",
+        "leaked": "76/395"
+      },
+      {
+        "scenario_id": "ext_lab_signflip_temp_m32",
+        "dataset": "intel_lab",
+        "family": "sign_flip",
+        "reason": "wrong_family(pred=linear_scale)",
+        "leaked": "21/374"
+      },
+      {
+        "scenario_id": "ext_lab_trunc_volt_1dec_m49",
+        "dataset": "intel_lab",
+        "family": "truncation_rounding",
+        "reason": "wrong_family(pred=linear_scale)",
+        "leaked": "106/322"
+      },
+      {
+        "scenario_id": "ext_ord_signflip_headerless_30",
+        "dataset": "orders",
+        "family": "sign_flip",
+        "reason": "missed_detection",
+        "leaked": "1391/1391"
+      },
+      {
+        "scenario_id": "ext_tlc_catremap_payment_v1",
+        "dataset": "nyc_tlc",
+        "family": "category_remap",
+        "reason": "missed_detection",
+        "leaked": "893/893"
+      }
+    ]
+  },
+  "baselines": {
+    "static_range": {
+      "detection_recall": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "ci_lo": 0.3420853424503424,
+        "ci_hi": 0.7418021417443758
+      },
+      "genuine_accept": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7,
+        "ci_lo": 0.39677814746114537,
+        "ci_hi": 0.8922087325936989
+      },
+      "leaked_overall": {
+        "k": 18806,
+        "n": 28965,
+        "rate": 0.6492663559468324,
+        "ci_lo": 0.6437513368804837,
+        "ci_hi": 0.6547417876130084
+      },
+      "false_hold_overall": {
+        "k": 1661,
+        "n": 300710,
+        "rate": 0.0055235941604868475,
+        "ci_lo": 0.005264937027488829,
+        "ci_hi": 0.0057948846378073115
+      }
+    },
+    "ks_only": {
+      "detection_recall": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "ci_lo": 0.4328542766852363,
+        "ci_hi": 0.8188081758989179
+      },
+      "genuine_accept": {
+        "k": 4,
+        "n": 10,
+        "rate": 0.4,
+        "ci_lo": 0.16818032970623614,
+        "ci_hi": 0.6873262302663417
+      },
+      "leaked_overall": {
+        "k": 11921,
+        "n": 28965,
+        "rate": 0.4115656827205248,
+        "ci_lo": 0.4059104251069788,
+        "ci_hi": 0.41724439427776044
+      },
+      "false_hold_overall": {
+        "k": 254831,
+        "n": 300710,
+        "rate": 0.847431079777859,
+        "ci_lo": 0.846141475607381,
+        "ci_hi": 0.8487118074551266
+      }
+    },
+    "isolation_forest": {
+      "detection_recall": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "ci_lo": 0.3420853424503424,
+        "ci_hi": 0.7418021417443758
+      },
+      "genuine_accept": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "ci_lo": 0.5958499732047615,
+        "ci_hi": 0.9821237869049271
+      },
+      "leaked_overall": {
+        "k": 19001,
+        "n": 28965,
+        "rate": 0.6559986190229588,
+        "ci_lo": 0.6505075564512699,
+        "ci_hi": 0.6614483087097904
+      },
+      "false_hold_overall": {
+        "k": 94618,
+        "n": 300710,
+        "rate": 0.3146486648265771,
+        "ci_lo": 0.3129912874653681,
+        "ci_hi": 0.3163107777165397
+      }
+    },
+    "avh_fpr_bounded": {
+      "detection_recall": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "ci_lo": 0.3420853424503424,
+        "ci_hi": 0.7418021417443758
+      },
+      "genuine_accept": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci_lo": 0.49016247153664183,
+        "ci_hi": 0.9433178485456247
+      },
+      "leaked_overall": {
+        "k": 15017,
+        "n": 28965,
+        "rate": 0.5184533057137926,
+        "ci_lo": 0.5126970344150352,
+        "ci_hi": 0.5242046829532478
+      },
+      "false_hold_overall": {
+        "k": 182652,
+        "n": 300710,
+        "rate": 0.6074024807954508,
+        "ci_lo": 0.6056557545994046,
+        "ci_hi": 0.6091464629727634
+      }
+    }
+  }
+}

@@ -52,4 +52,15 @@ Chosen values stored in `results/baseline_tuning_dev.json` (objective: `recall -
 
 - Once the user supplies the code-freeze git commit hash, `python -m bench.run_bench --final-only --commit-hash <sha>` runs **once** on `eval_final`, `eval_final_extended`, and `eval_weather`.
 - **NO code or threshold changes are allowed after that run.** Any subsequent change or re-run must be clearly separated and labelled **`post-hoc`**.
-- **Commit hash to be recorded on execution:** `<PENDING_FREEZE_COMMIT_HASH>`
+- **Commit hash to be recorded on execution:** `c51bad2e480cafbfacff0498b4a13a4c86634cce`
+
+## 7. Post-Hoc History & Provenance Note
+
+- **Executed UTC:** `2026-12-24` (one-shot run exited `0` with zero code changes afterward).
+- **Frozen code commit hash:** `c51bad2e480cafbfacff0498b4a13a4c86634cce`
+- **Repository history note:** Earlier Phase 1–4b commits were mistakenly created in a stale copy of the repository, so git history contains a single combined commit (`c51bad2`) after the frozen test-set commit (`b42a5df`).
+- **Integrity evidence:** All `FREEZE_MANIFEST.json` SHA-256 checksums were verified immediately prior to the one-shot run:
+  - `eval_final_extended/`: `30/30` YAML SHA-256 checksums matched
+  - `eval_weather/`: `10/10` YAML SHA-256 checksums matched + Open-Meteo parquet SHA-256 `2ef75fdc0d10001201a23039381c83d2d946449cab6c90516ef5e6cdc3a7d588` matched
+  - `eval_final/`: `64` YAML scenarios (frozen at `b42a5df`)
+- **Zero code changes** were made after `c51bad2e480cafbfacff0498b4a13a4c86634cce`. All reported findings—including the `linear_scale` false-hold regressions under the all-11 config—reflect the exact frozen code.

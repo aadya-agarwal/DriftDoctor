@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="440" height="440" fill="#ffffff" rx="8"/>
+<text x="220" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Calibration Reliability Diagram (eval_final)</text>
+<rect x="56" y="56" width="328" height="328" fill="#f9fafb" stroke="#d1d5db"/>
+<line x1="56" y1="384" x2="384" y2="56" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1.5"/>
+<text x="56.0" y="402" text-anchor="middle" font-size="10" fill="#6b7280">0.00</text>
+<text x="48" y="388.0" text-anchor="end" font-size="10" fill="#6b7280">0.00</text>
+<text x="138.0" y="402" text-anchor="middle" font-size="10" fill="#6b7280">0.25</text>
+<text x="48" y="306.0" text-anchor="end" font-size="10" fill="#6b7280">0.25</text>
+<text x="220.0" y="402" text-anchor="middle" font-size="10" fill="#6b7280">0.50</text>
+<text x="48" y="224.0" text-anchor="end" font-size="10" fill="#6b7280">0.50</text>
+<text x="302.0" y="402" text-anchor="middle" font-size="10" fill="#6b7280">0.75</text>
+<text x="48" y="142.0" text-anchor="end" font-size="10" fill="#6b7280">0.75</text>
+<text x="384.0" y="402" text-anchor="middle" font-size="10" fill="#6b7280">1.00</text>
+<text x="48" y="60.0" text-anchor="end" font-size="10" fill="#6b7280">1.00</text>
+<circle cx="88.8" cy="83.3" r="4" fill="#ef4444"/>
+<circle cx="213.1" cy="384.0" r="4" fill="#ef4444"/>
+<circle cx="221.9" cy="138.0" r="4" fill="#ef4444"/>
+<circle cx="263.5" cy="149.7" r="4" fill="#ef4444"/>
+<circle cx="308.1" cy="56.0" r="4" fill="#ef4444"/>
+<circle cx="335.9" cy="56.0" r="4" fill="#ef4444"/>
+<circle cx="371.7" cy="56.0" r="4" fill="#ef4444"/>
+<polyline points="88.8,83.3 213.1,384.0 221.9,138.0 263.5,149.7 308.1,56.0 335.9,56.0 371.7,56.0" fill="none" stroke="#ef4444" stroke-width="2"/>
+<circle cx="88.8" cy="83.3" r="4" fill="#2563eb"/>
+<circle cx="171.3" cy="384.0" r="4" fill="#2563eb"/>
+<circle cx="201.8" cy="138.0" r="4" fill="#2563eb"/>
+<circle cx="339.3" cy="56.0" r="4" fill="#2563eb"/>
+<circle cx="384.0" cy="56.0" r="4" fill="#2563eb"/>
+<polyline points="88.8,83.3 171.3,384.0 201.8,138.0 339.3,56.0 384.0,56.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="66" y="76" font-size="11" fill="#ef4444">Raw (ECE=0.226)</text>
+<text x="66" y="92" font-size="11" fill="#2563eb">Isotonic (ECE=0.218)</text>
+<text x="220" y="430" text-anchor="middle" font-size="11" fill="#374151">Predicted Confidence</text>
+</svg>

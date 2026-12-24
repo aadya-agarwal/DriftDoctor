@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="860" height="380" fill="#ffffff" rx="8"/>
+<text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">R12 Operational Latency (Median Records, eval_final)</text>
+<line x1="70" y1="294.0" x2="830" y2="294.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="298.0" text-anchor="end" font-size="11" fill="#6b7280">0 recs</text>
+<line x1="70" y1="236.0" x2="830" y2="236.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="240.0" text-anchor="end" font-size="11" fill="#6b7280">404 recs</text>
+<line x1="70" y1="178.0" x2="830" y2="178.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="182.0" text-anchor="end" font-size="11" fill="#6b7280">809 recs</text>
+<line x1="70" y1="120.0" x2="830" y2="120.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="124.0" text-anchor="end" font-size="11" fill="#6b7280">1214 recs</text>
+<line x1="70" y1="62.0" x2="830" y2="62.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="66.0" text-anchor="end" font-size="11" fill="#6b7280">1618 recs</text>
+<rect x="139.7" y="62.0" width="36.0" height="232.0" fill="#2563eb" rx="2"/>
+<text x="157.7" y="58.0" text-anchor="middle" font-size="9" fill="#374151">1618.0</text>
+<rect x="177.7" y="62.0" width="36.0" height="232.0" fill="#8b5cf6" rx="2"/>
+<text x="195.7" y="58.0" text-anchor="middle" font-size="9" fill="#374151">1618.0</text>
+<rect x="215.7" y="62.0" width="36.0" height="232.0" fill="#10b981" rx="2"/>
+<text x="233.7" y="58.0" text-anchor="middle" font-size="9" fill="#374151">1618.0</text>
+<text x="196.7" y="314" text-anchor="middle" font-size="11" fill="#374151">eval_final</text>
+<rect x="393.0" y="115.8" width="36.0" height="178.2" fill="#2563eb" rx="2"/>
+<text x="411.0" y="111.8" text-anchor="middle" font-size="9" fill="#374151">1243.0</text>
+<rect x="431.0" y="101.4" width="36.0" height="192.6" fill="#8b5cf6" rx="2"/>
+<text x="449.0" y="97.4" text-anchor="middle" font-size="9" fill="#374151">1343.0</text>
+<rect x="469.0" y="115.8" width="36.0" height="178.2" fill="#10b981" rx="2"/>
+<text x="487.0" y="111.8" text-anchor="middle" font-size="9" fill="#374151">1243.0</text>
+<text x="450.0" y="314" text-anchor="middle" font-size="11" fill="#374151">eval_final_ext</text>
+<rect x="646.3" y="253.9" width="36.0" height="40.1" fill="#2563eb" rx="2"/>
+<text x="664.3" y="249.9" text-anchor="middle" font-size="9" fill="#374151">280.0</text>
+<rect x="684.3" y="253.9" width="36.0" height="40.1" fill="#8b5cf6" rx="2"/>
+<text x="702.3" y="249.9" text-anchor="middle" font-size="9" fill="#374151">280.0</text>
+<rect x="722.3" y="253.9" width="36.0" height="40.1" fill="#10b981" rx="2"/>
+<text x="740.3" y="249.9" text-anchor="middle" font-size="9" fill="#374151">280.0</text>
+<text x="703.3" y="314" text-anchor="middle" font-size="11" fill="#374151">eval_weather</text>
+<rect x="70" y="352" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="86" y="362" font-size="11" fill="#374151">TTD</text>
+<rect x="190" y="352" width="12" height="12" fill="#8b5cf6" rx="2"/>
+<text x="206" y="362" font-size="11" fill="#374151">TTDiag</text>
+<rect x="310" y="352" width="12" height="12" fill="#10b981" rx="2"/>
+<text x="326" y="362" font-size="11" fill="#374151">TTR</text>
+</svg>

@@ -1,0 +1,421 @@
+{
+  "suite": "eval_weather",
+  "commit_hash": "c51bad2e480cafbfacff0498b4a13a4c86634cce",
+  "include_extended_families": true,
+  "freeze": {
+    "present": true,
+    "verified": true,
+    "frozen_at_utc": "2026-12-24T07:45:54.187881+00:00",
+    "n_files": 10
+  },
+  "summary": {
+    "n_scenarios": 10,
+    "detection_recall": {
+      "k": 6,
+      "n": 7,
+      "rate": 0.8571428571428571,
+      "ci_lo": 0.4868721707256811,
+      "ci_hi": 0.9743203756552565
+    },
+    "fpr_genuine": {
+      "k": 3,
+      "n": 3,
+      "rate": 1.0,
+      "ci_lo": 0.4385029682449546,
+      "ci_hi": 1.0
+    },
+    "family_acc": {
+      "k": 6,
+      "n": 7,
+      "rate": 0.8571428571428571,
+      "ci_lo": 0.4868721707256811,
+      "ci_hi": 0.9743203756552565
+    },
+    "param_acc": {
+      "k": 6,
+      "n": 7,
+      "rate": 0.8571428571428571,
+      "ci_lo": 0.4868721707256811,
+      "ci_hi": 0.9743203756552565
+    },
+    "verdict_acc": {
+      "k": 6,
+      "n": 10,
+      "rate": 0.6,
+      "ci_lo": 0.31267376973365824,
+      "ci_hi": 0.8318196702937638
+    },
+    "genuine_accept": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci_lo": 5.551115123125783e-17,
+      "ci_hi": 0.5614970317550454
+    },
+    "r6_precision": {
+      "k": 6,
+      "n": 9,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.3542021355803963,
+      "ci_hi": 0.879416181613089
+    },
+    "leaked_overall": {
+      "k": 311,
+      "n": 43396,
+      "rate": 0.0071665591298737214,
+      "ci_lo": 0.006415390869034035,
+      "ci_hi": 0.008004971919952527
+    },
+    "leaked_headerless": {
+      "k": 287,
+      "n": 5192,
+      "rate": 0.05527734976887519,
+      "ci_lo": 0.049383817314982204,
+      "ci_hi": 0.061828478787648966
+    },
+    "false_hold_overall": {
+      "k": 194865,
+      "n": 220124,
+      "rate": 0.8852510403227272,
+      "ci_lo": 0.8839128707283886,
+      "ci_hi": 0.8865757638577464
+    },
+    "false_hold_genuine": {
+      "k": 76041,
+      "n": 79056,
+      "rate": 0.9618624772313297,
+      "ci_lo": 0.9605047807174766,
+      "ci_hi": 0.9631752906375427
+    },
+    "false_hold_intel_lab": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+    },
+    "remediation_precision": {
+      "k": 144,
+      "n": 144,
+      "rate": 1.0,
+      "ci_lo": 0.9740163628569635,
+      "ci_hi": 1.0
+    },
+    "escalation_rate": {
+      "k": 2040,
+      "n": 2076,
+      "rate": 0.9826589595375722,
+      "ci_lo": 0.9760869854643798,
+      "ci_hi": 0.9874479952914622
+    },
+    "ece_raw": 0.10494897478605912,
+    "brier_raw": 0.20664776524698047,
+    "ece_cal": 0.2210111932781206,
+    "brier_cal": 0.2588915674164375,
+    "bins_raw": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 1,
+        "conf": 0.1,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 1,
+        "conf": 0.47522481512422865,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 2,
+        "conf": 0.5506695447939622,
+        "acc": 0.5
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "n": 5,
+        "conf": 0.619362594679379,
+        "acc": 0.6
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "n": 1,
+        "conf": 0.7734375,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      }
+    ],
+    "bins_cal": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "n": 1,
+        "conf": 0.1,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 1,
+        "conf": 0.3343325116632385,
+        "acc": 1.0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 8,
+        "conf": 0.4444444444444444,
+        "acc": 0.625
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "n": 0,
+        "conf": 0.0,
+        "acc": 0.0
+      }
+    ],
+    "operator_eps": 1329.5349594523516,
+    "total_runtime_s": 198.20464150002226,
+    "delay_recs_med": 40.0,
+    "delay_recs_p95": 120.0,
+    "delay_secs_med": 1200.0,
+    "delay_secs_p95": 1200.0,
+    "ttd_med_records": 280.0,
+    "ttdiag_med_records": 280.0,
+    "ttr_med_records": 280.0,
+    "failures": [
+      {
+        "scenario_id": "wx_gen_calm_wind_zero",
+        "dataset": "open_meteo",
+        "family": "genuine_zero_spike",
+        "reason": "false_alarm(sentinel_injection)",
+        "leaked": "0/0"
+      },
+      {
+        "scenario_id": "wx_gen_seasonal_temp_all",
+        "dataset": "open_meteo",
+        "family": "seasonal_cycle",
+        "reason": "false_alarm(linear_scale)",
+        "leaked": "0/0"
+      },
+      {
+        "scenario_id": "wx_gen_warming_ramp",
+        "dataset": "open_meteo",
+        "family": "gradual_ramp",
+        "reason": "false_alarm(linear_scale)",
+        "leaked": "0/0"
+      },
+      {
+        "scenario_id": "wx_wind_linscale_london",
+        "dataset": "open_meteo",
+        "family": "linear_scale",
+        "reason": "missed_detection",
+        "leaked": "24/5951"
+      }
+    ]
+  },
+  "baselines": {
+    "static_range": {
+      "detection_recall": {
+        "k": 5,
+        "n": 7,
+        "rate": 0.7142857142857143,
+        "ci_lo": 0.35893445183261935,
+        "ci_hi": 0.9177810759959433
+      },
+      "genuine_accept": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci_lo": 0.4385029682449546,
+        "ci_hi": 1.0
+      },
+      "leaked_overall": {
+        "k": 16442,
+        "n": 43396,
+        "rate": 0.3788828463452853,
+        "ci_lo": 0.37432957926216176,
+        "ci_hi": 0.3834575543619518
+      },
+      "false_hold_overall": {
+        "k": 0,
+        "n": 146624,
+        "rate": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 2.6198699936348514e-05
+      }
+    },
+    "ks_only": {
+      "detection_recall": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci_lo": 0.6456695649333126,
+        "ci_hi": 1.0
+      },
+      "genuine_accept": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci_lo": 5.551115123125783e-17,
+        "ci_hi": 0.5614970317550454
+      },
+      "leaked_overall": {
+        "k": 167,
+        "n": 43396,
+        "rate": 0.0038482809475527697,
+        "ci_lo": 0.003308038164135706,
+        "ci_hi": 0.004476355683045742
+      },
+      "false_hold_overall": {
+        "k": 146291,
+        "n": 146624,
+        "rate": 0.9977288847664775,
+        "ci_lo": 0.9974718466130061,
+        "ci_hi": 0.9979598432205454
+      }
+    },
+    "isolation_forest": {
+      "detection_recall": {
+        "k": 6,
+        "n": 7,
+        "rate": 0.8571428571428571,
+        "ci_lo": 0.4868721707256811,
+        "ci_hi": 0.9743203756552565
+      },
+      "genuine_accept": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci_lo": 5.551115123125783e-17,
+        "ci_hi": 0.5614970317550454
+      },
+      "leaked_overall": {
+        "k": 16656,
+        "n": 43396,
+        "rate": 0.38381417642179005,
+        "ci_lo": 0.3792491404073125,
+        "ci_hi": 0.38839978039420586
+      },
+      "false_hold_overall": {
+        "k": 34000,
+        "n": 146624,
+        "rate": 0.23188563945875162,
+        "ci_lo": 0.22973247328681246,
+        "ci_hi": 0.2340528541260517
+      }
+    },
+    "avh_fpr_bounded": {
+      "detection_recall": {
+        "k": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "ci_lo": 0.2504583645276572,
+        "ci_hi": 0.8417801447485302
+      },
+      "genuine_accept": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci_lo": 0.06149194472039621,
+        "ci_hi": 0.7923403991979522
+      },
+      "leaked_overall": {
+        "k": 25019,
+        "n": 43396,
+        "rate": 0.576527790579777,
+        "ci_lo": 0.5718723645890809,
+        "ci_hi": 0.5811696691312997
+      },
+      "false_hold_overall": {
+        "k": 53531,
+        "n": 146624,
+        "rate": 0.3650902989960716,
+        "ci_lo": 0.36262951718051706,
+        "ci_hi": 0.36755814972917633
+      }
+    }
+  }
+}
