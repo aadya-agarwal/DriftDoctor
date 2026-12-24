@@ -1,0 +1,16 @@
+id: d4a1_lab_frac08_volt_x1000
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- voltage
+params:
+  exponent: 3
+start_index: 5500
+affected_fraction: 0.08
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41009
+description: Low 8% affected fraction headerless voltage x1000.

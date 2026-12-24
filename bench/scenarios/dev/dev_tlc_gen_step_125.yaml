@@ -1,0 +1,15 @@
+id: dev_tlc_gen_step_125
+dataset: nyc_tlc
+kind: genuine_change
+family: allowlisted_step
+columns:
+- fare_amount
+params:
+  factor: 1.25
+start_index: 5555
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 1055
+description: Dev allowlisted fare step x1.25

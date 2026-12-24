@@ -1,0 +1,16 @@
+id: d4b_ord_gen_refunds
+dataset: orders
+kind: genuine_change
+family: genuine_refunds
+columns:
+- total
+params:
+  refund_fraction: 0.12
+  seed: 42003
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 42003
+description: 'Dev4b: genuine 12% negative refunds on orders.total.'

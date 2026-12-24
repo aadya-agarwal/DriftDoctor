@@ -1,0 +1,17 @@
+id: v2_ord_price_e3_v41
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 3
+start_index: 5800
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20002
+description: x1000 currency scaling on app-v4.1.

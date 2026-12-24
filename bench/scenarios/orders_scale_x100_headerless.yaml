@@ -1,0 +1,15 @@
+id: orders_scale_x100_headerless
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns: [price]
+params:
+  exponent: 2
+start_index: 6000
+affected_fraction: 0.30
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 45
+description: "Mixed stream with 30% of prices in paise (x100) and producer headers stripped (region kept)."

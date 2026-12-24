@@ -1,0 +1,17 @@
+id: dev_ord_pct_to_percent_mix
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_percent
+start_index: 5324
+affected_producers: null
+affected_fraction: 0.35
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 1024
+description: Dev fraction_percent to_percent on orders.discount_pct

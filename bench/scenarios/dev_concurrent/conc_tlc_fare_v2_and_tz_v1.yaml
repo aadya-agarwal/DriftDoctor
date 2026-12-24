@@ -1,0 +1,21 @@
+id: conc_tlc_fare_v2_and_tz_v1
+dataset: nyc_tlc
+seed: 45004
+description: 'Concurrent: fare x100 on vendor-2 AND pickup_ts IST shift on vendor-1.'
+legs:
+- family: scale_pow10
+  columns:
+  - fare_amount
+  params:
+    exponent: 2
+  start_index: 5300
+  affected_producers:
+  - vendor-2
+- family: timezone_offset
+  columns:
+  - pickup_ts
+  params:
+    offset_seconds: 19800
+  start_index: 5500
+  affected_producers:
+  - vendor-1

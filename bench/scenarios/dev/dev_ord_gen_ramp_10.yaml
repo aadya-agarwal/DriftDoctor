@@ -1,0 +1,15 @@
+id: dev_ord_gen_ramp_10
+dataset: orders
+kind: genuine_change
+family: gradual_ramp
+columns:
+- price
+params:
+  max_delta_pct: 0.1
+start_index: 5449
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 1049
+description: Dev genuine gradual ramp +10% on orders.price

@@ -1,0 +1,16 @@
+id: d4_tlc_gen_holiday_spike
+dataset: nyc_tlc
+kind: genuine_change
+family: holiday_spike
+columns:
+- fare_amount
+params:
+  factor: 1.3
+start_index: 5500
+duration_records: 1000
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 40017
+description: 'Dev4 genuine: allowlisted holiday surge on fare_amount.'

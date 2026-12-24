@@ -1,0 +1,18 @@
+id: v2_tlc_ts_ms_v2
+dataset: nyc_tlc
+kind: corruption
+family: timestamp_unit
+columns:
+- pickup_ts
+params:
+  from_unit: s
+  to_unit: ms
+start_index: 5300
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20022
+description: pickup_ts s->ms on majority vendor-2.

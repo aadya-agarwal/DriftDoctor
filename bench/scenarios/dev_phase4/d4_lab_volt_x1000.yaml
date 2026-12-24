@@ -1,0 +1,18 @@
+id: d4_lab_volt_x1000
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- voltage
+params:
+  exponent: 3
+start_index: 5500
+affected_producers:
+- mote-45
+- mote-48
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 40004
+description: 'Dev4 Intel Lab: voltage V->mV on motes 45, 48.'

@@ -1,0 +1,17 @@
+id: dev_tlc_fare_amount_e3
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 3
+start_index: 5431
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 1031
+description: Dev scale_pow10 exponent=3 on nyc_tlc.fare_amount

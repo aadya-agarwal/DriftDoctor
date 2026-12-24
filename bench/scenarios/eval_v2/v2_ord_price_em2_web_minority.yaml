@@ -1,0 +1,17 @@
+id: v2_ord_price_em2_web_minority
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: -2
+start_index: 5900
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20003
+description: Minority producer (web) divides price by 100.

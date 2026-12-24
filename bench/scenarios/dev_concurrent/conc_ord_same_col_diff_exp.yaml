@@ -1,0 +1,21 @@
+id: conc_ord_same_col_diff_exp
+dataset: orders
+seed: 45003
+description: 'Concurrent same column: price x100 on app-v4.2 AND price /100 on web.'
+legs:
+- family: scale_pow10
+  columns:
+  - price
+  params:
+    exponent: 2
+  start_index: 5300
+  affected_producers:
+  - app-v4.2
+- family: scale_pow10
+  columns:
+  - price
+  params:
+    exponent: -2
+  start_index: 5400
+  affected_producers:
+  - web

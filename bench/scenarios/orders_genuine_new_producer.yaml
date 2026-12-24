@@ -1,0 +1,15 @@
+id: orders_genuine_new_producer
+dataset: orders
+kind: genuine_change
+family: new_producer_shift
+columns: [price]
+params:
+  factor: 1.20
+start_index: 6000
+affected_producers: [web]
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 303
+description: "Valid higher-basket distribution shift on the web storefront channel."

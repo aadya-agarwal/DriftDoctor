@@ -1,0 +1,15 @@
+id: v2_tlc_gen_ramp_fare
+dataset: nyc_tlc
+kind: genuine_change
+family: gradual_ramp
+columns:
+- fare_amount
+params:
+  max_delta_pct: 0.25
+start_index: 5300
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 20031
+description: 'R6: genuine gradual +25% fare drift across all vendors.'

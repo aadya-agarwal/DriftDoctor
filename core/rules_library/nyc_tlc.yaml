@@ -1,0 +1,31 @@
+dataset: nyc_tlc
+rules:
+  - id: nyc_tlc_total_lower_bound
+    type: identity
+    description: "total_amount >= fare_amount + tip_amount + tolls_amount - 0.05"
+    expression: "max(0.0, (fare_amount + tip_amount + tolls_amount) - total_amount)"
+    tolerance_abs: 0.05
+    tolerance_rel: 0.01
+    columns: [total_amount, fare_amount, tip_amount, tolls_amount]
+
+  - id: nyc_tlc_trip_duration_range
+    type: range_expr
+    description: "0 <= dropoff_ts - pickup_ts <= 86400 (seconds)"
+    expression: "dropoff_ts - pickup_ts"
+    min: 0.0
+    max: 86400.0
+    columns: [pickup_ts, dropoff_ts]
+
+  - id: nyc_tlc_pickup_ts_plausible
+    type: range
+    description: "pickup_ts in epoch seconds [2000-01-01, 2035-01-01]"
+    column: pickup_ts
+    min: 946684800.0
+    max: 2051222400.0
+
+  - id: nyc_tlc_fare_range
+    type: range
+    description: "-50 <= fare_amount <= 1000"
+    column: fare_amount
+    min: -50.0
+    max: 1000.0

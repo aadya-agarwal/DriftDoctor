@@ -1,0 +1,17 @@
+id: d4a1_tlc_tz_utc_m5_v1
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: -18000
+start_index: 5400
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 41011
+description: Minority vendor-1 timezone EST (-18000s) shift.

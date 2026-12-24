@@ -1,0 +1,17 @@
+id: d4_ord_gen_new_producer
+dataset: orders
+kind: genuine_change
+family: new_producer_shift
+columns:
+- price
+params:
+  factor: 1.22
+start_index: 5800
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 40016
+description: 'Dev4 genuine: valid +22% shifted baseline on web.'

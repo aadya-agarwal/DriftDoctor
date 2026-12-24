@@ -1,0 +1,22 @@
+dataset: open_meteo
+rules:
+  - id: weather_temp_celsius_range
+    type: range
+    description: "Outdoor surface temperature in Celsius roughly [-45, 55]"
+    column: temperature_2m
+    min: -45.0
+    max: 55.0
+
+  - id: weather_wind_speed_range
+    type: range
+    description: "Wind speed in km/h roughly [0, 150]"
+    column: wind_speed_10m
+    min: 0.0
+    max: 150.0
+
+  - id: weather_surface_pressure_range
+    type: range
+    description: "Sea/surface atmospheric pressure in hPa roughly [870, 1085]"
+    column: surface_pressure
+    min: 870.0
+    max: 1085.0

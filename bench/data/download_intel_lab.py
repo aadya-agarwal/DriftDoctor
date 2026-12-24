@@ -15,7 +15,9 @@ from bench.data.common import (
 )
 
 DATA_URL = "https://db.csail.mit.edu/labdata/data.txt.gz"
-DEFAULT_SAMPLE_ROWS = 10_000
+# 50k chronologically sorted rows keeps all motes interleaved and ensures
+# targeting mote-1/mote-2 after the 5,500-row warm-up corrupts >1,000 records.
+DEFAULT_SAMPLE_ROWS = 50_000
 COLUMNS = [
     "date",
     "time",
@@ -56,8 +58,15 @@ def download_intel_lab(
     download_file(DATA_URL, raw_path, force=force)
     verify_or_record_checksum("intel_lab_data_txt_gz", raw_path, record=record_checksum)
 
-    nrows = sample_rows if sample else None
-    df = parse_intel_lab_gz(raw_path, max_rows=nrows)
+    # When sampling, sort chronologically so multiple motes interleave realistically
+    # (the raw archive is grouped by moteid, so head(10_000) would contain only mote 1).
+    df = parse_intel_lab_gz(raw_path, max_rows=None)
+    if sample:
+        df = (
+            df.sort_values(["date", "time"], kind="mergesort")
+            .head(sample_rows)
+            .reset_index(drop=True)
+        )
 
     suffix = "_sample" if sample else ""
     out_path = output_dir / f"intel_lab{suffix}.parquet"

@@ -1,0 +1,16 @@
+id: d4a1_tlc_frac07_fare_x100
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5500
+affected_fraction: 0.07
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41008
+description: Low 7% affected fraction headerless fare_amount x100.

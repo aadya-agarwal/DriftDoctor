@@ -1,0 +1,16 @@
+id: d4_lab_headerless_volt_x1000
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- voltage
+params:
+  exponent: 3
+start_index: 5500
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 40006
+description: 'Dev4 Intel Lab: headerless 30% voltage x1000 mixture.'

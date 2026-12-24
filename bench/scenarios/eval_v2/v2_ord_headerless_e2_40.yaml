@@ -1,0 +1,16 @@
+id: v2_ord_headerless_e2_40
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 5950
+affected_fraction: 0.4
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 20012
+description: Headerless 40% mixed-stream x100 on orders.price.

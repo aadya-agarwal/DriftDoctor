@@ -1,0 +1,18 @@
+id: v2_lab_temp_f_to_c
+dataset: intel_lab
+kind: corruption
+family: affine_unit
+columns:
+- temperature
+params:
+  preset: f_to_c
+start_index: 5700
+affected_producers:
+- mote-31
+- mote-51
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20035
+description: 'Unseen: temperature F -> C transform on fresh motes 31, 51.'

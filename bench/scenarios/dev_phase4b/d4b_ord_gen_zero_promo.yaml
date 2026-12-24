@@ -1,0 +1,16 @@
+id: d4b_ord_gen_zero_promo
+dataset: orders
+kind: genuine_change
+family: genuine_zero_spike
+columns:
+- discount_pct
+params:
+  zero_fraction: 0.35
+  seed: 42005
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 42005
+description: 'Dev4b: genuine zero discount spike.'

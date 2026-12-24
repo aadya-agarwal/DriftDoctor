@@ -1,0 +1,16 @@
+id: d4a1_ord_frac05_price_x100
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 5500
+affected_fraction: 0.05
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41005
+description: Low 5% affected fraction headerless price x100.

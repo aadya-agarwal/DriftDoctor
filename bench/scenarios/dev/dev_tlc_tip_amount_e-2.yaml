@@ -1,0 +1,17 @@
+id: dev_tlc_tip_amount_e-2
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- tip_amount
+params:
+  exponent: -2
+start_index: 5436
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 1036
+description: Dev scale_pow10 exponent=-2 on nyc_tlc.tip_amount

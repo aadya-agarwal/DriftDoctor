@@ -1,0 +1,17 @@
+id: dev_tlc_tz_-18000_vendor-2
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: -18000
+start_index: 5444
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 1044
+description: Dev timezone_offset -18000s on nyc_tlc.pickup_ts

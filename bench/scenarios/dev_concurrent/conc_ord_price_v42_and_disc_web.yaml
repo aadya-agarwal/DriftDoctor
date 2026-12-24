@@ -1,0 +1,21 @@
+id: conc_ord_price_v42_and_disc_web
+dataset: orders
+seed: 45001
+description: 'Concurrent: price x100 on app-v4.2 AND discount_pct->frac on web.'
+legs:
+- family: scale_pow10
+  columns:
+  - price
+  params:
+    exponent: 2
+  start_index: 5300
+  affected_producers:
+  - app-v4.2
+- family: fraction_percent
+  columns:
+  - discount_pct
+  params:
+    direction: to_fraction
+  start_index: 5500
+  affected_producers:
+  - web

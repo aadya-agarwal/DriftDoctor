@@ -1,0 +1,18 @@
+id: dev_ord_swap_app-v42_web
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 5628
+affected_producers:
+- app-v4.2
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 1028
+description: Dev lat_lon_swap on orders (app-v42_web)

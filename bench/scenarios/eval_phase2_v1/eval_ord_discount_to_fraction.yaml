@@ -1,0 +1,17 @@
+id: eval_ord_discount_to_fraction
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_fraction
+start_index: 6000
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9003
+description: Percent sent as 0-1 fraction on orders.discount_pct.

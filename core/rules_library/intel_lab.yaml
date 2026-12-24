@@ -1,0 +1,22 @@
+dataset: intel_lab
+rules:
+  - id: intel_lab_temp_celsius_range
+    type: range
+    description: "Indoor lab temperature in Celsius roughly [5, 45]"
+    column: temperature
+    min: 5.0
+    max: 45.0
+
+  - id: intel_lab_humidity_range
+    type: range
+    description: "Relative humidity in [0, 100]"
+    column: humidity
+    min: 0.0
+    max: 100.0
+
+  - id: intel_lab_voltage_range
+    type: range
+    description: "Mica2Dot battery voltage in [1.5, 3.6]"
+    column: voltage
+    min: 1.5
+    max: 3.6

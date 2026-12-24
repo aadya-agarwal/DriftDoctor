@@ -1,0 +1,1606 @@
+{
+  "runner_defaults": {
+    "window_records": 500,
+    "window_max_seconds": 600,
+    "min_records_on_time_close": 40,
+    "warmup_windows": 2,
+    "per_scenario_timeout_s": 60.0
+  },
+  "n_scenarios": 44,
+  "overall": {
+    "n": 44,
+    "detection": {
+      "k": 33,
+      "n": 34,
+      "rate": 0.9705882352941176,
+      "ci_lo": 0.8508442670731406,
+      "ci_hi": 0.9947890937237309
+    },
+    "family_acc": {
+      "k": 33,
+      "n": 34,
+      "rate": 0.9705882352941176,
+      "ci_lo": 0.8508442670731406,
+      "ci_hi": 0.9947890937237309
+    },
+    "theta_acc": {
+      "k": 33,
+      "n": 34,
+      "rate": 0.9705882352941176,
+      "ci_lo": 0.8508442670731406,
+      "ci_hi": 0.9947890937237309
+    },
+    "verdict_acc": {
+      "k": 42,
+      "n": 44,
+      "rate": 0.9545454545454546,
+      "ci_lo": 0.8486500156237035,
+      "ci_hi": 0.987444890050405
+    },
+    "genuine_accept": {
+      "k": 9,
+      "n": 10,
+      "rate": 0.9,
+      "ci_lo": 0.5958499732047615,
+      "ci_hi": 0.9821237869049271
+    },
+    "bug_vs_genuine_prec": {
+      "k": 33,
+      "n": 34,
+      "rate": 0.9705882352941176,
+      "ci_lo": 0.8508442670731406,
+      "ci_hi": 0.9947890937237309
+    },
+    "total_leaked_to_clean": 1519,
+    "total_corrupted_true": 64872,
+    "leak_pct": 2.341534097915896,
+    "total_false_holds": 34688,
+    "total_healthy_true": 789453,
+    "false_hold_pct": 4.393928454258835,
+    "n_timeouts": 1,
+    "n_errors": 0,
+    "runtime_total_s": 399.9,
+    "runtime_max_s": 60.02
+  },
+  "seen": {
+    "n": 32,
+    "detection": {
+      "k": 25,
+      "n": 25,
+      "rate": 1.0,
+      "ci_lo": 0.8668077490609515,
+      "ci_hi": 0.9999999999999999
+    },
+    "family_acc": {
+      "k": 25,
+      "n": 25,
+      "rate": 1.0,
+      "ci_lo": 0.8668077490609515,
+      "ci_hi": 0.9999999999999999
+    },
+    "theta_acc": {
+      "k": 25,
+      "n": 25,
+      "rate": 1.0,
+      "ci_lo": 0.8668077490609515,
+      "ci_hi": 0.9999999999999999
+    },
+    "verdict_acc": {
+      "k": 32,
+      "n": 32,
+      "rate": 1.0,
+      "ci_lo": 0.8928208017449293,
+      "ci_hi": 1.0
+    },
+    "genuine_accept": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci_lo": 0.6456695649333126,
+      "ci_hi": 1.0
+    },
+    "bug_vs_genuine_prec": {
+      "k": 25,
+      "n": 25,
+      "rate": 1.0,
+      "ci_lo": 0.8668077490609515,
+      "ci_hi": 0.9999999999999999
+    },
+    "total_leaked_to_clean": 37,
+    "total_corrupted_true": 48147,
+    "leak_pct": 0.07684798637505971,
+    "total_false_holds": 90,
+    "total_healthy_true": 271853,
+    "false_hold_pct": 0.03310612720845457,
+    "n_timeouts": 0,
+    "n_errors": 0,
+    "runtime_total_s": 88.43,
+    "runtime_max_s": 43.03
+  },
+  "unseen": {
+    "n": 12,
+    "detection": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "ci_lo": 0.5650002944233439,
+      "ci_hi": 0.9801091123614551
+    },
+    "family_acc": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "ci_lo": 0.5650002944233439,
+      "ci_hi": 0.9801091123614551
+    },
+    "theta_acc": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "ci_lo": 0.5650002944233439,
+      "ci_hi": 0.9801091123614551
+    },
+    "verdict_acc": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333333333333334,
+      "ci_lo": 0.5519691377470266,
+      "ci_hi": 0.9530348578161463
+    },
+    "genuine_accept": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.2076596008020477,
+      "ci_hi": 0.9385080552796037
+    },
+    "bug_vs_genuine_prec": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "ci_lo": 0.5650002944233439,
+      "ci_hi": 0.9801091123614551
+    },
+    "total_leaked_to_clean": 1482,
+    "total_corrupted_true": 16725,
+    "leak_pct": 8.860986547085203,
+    "total_false_holds": 34598,
+    "total_healthy_true": 517600,
+    "false_hold_pct": 6.684312210200927,
+    "n_timeouts": 1,
+    "n_errors": 0,
+    "runtime_total_s": 311.47,
+    "runtime_max_s": 60.02
+  },
+  "timezone_offset": {
+    "n": 4,
+    "detection": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci_lo": 0.5101091635454027,
+      "ci_hi": 1.0
+    },
+    "family_acc": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci_lo": 0.5101091635454027,
+      "ci_hi": 1.0
+    },
+    "theta_acc": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci_lo": 0.5101091635454027,
+      "ci_hi": 1.0
+    },
+    "verdict_acc": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci_lo": 0.5101091635454027,
+      "ci_hi": 1.0
+    },
+    "genuine_accept": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+    },
+    "bug_vs_genuine_prec": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci_lo": 0.5101091635454027,
+      "ci_hi": 1.0
+    },
+    "total_leaked_to_clean": 0,
+    "total_corrupted_true": 8987,
+    "leak_pct": 0.0,
+    "total_false_holds": 29,
+    "total_healthy_true": 31013,
+    "false_hold_pct": 0.09350917357237287,
+    "n_timeouts": 0,
+    "n_errors": 0,
+    "runtime_total_s": 3.79,
+    "runtime_max_s": 1.32
+  },
+  "minority": {
+    "n": 16,
+    "detection": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_lo": 0.7961166989641515,
+      "ci_hi": 1.0
+    },
+    "family_acc": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_lo": 0.7961166989641515,
+      "ci_hi": 1.0
+    },
+    "theta_acc": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_lo": 0.7961166989641515,
+      "ci_hi": 1.0
+    },
+    "verdict_acc": {
+      "k": 16,
+      "n": 16,
+      "rate": 1.0,
+      "ci_lo": 0.8063923194655637,
+      "ci_hi": 1.0
+    },
+    "genuine_accept": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci_lo": 0.20654931437723745,
+      "ci_hi": 1.0
+    },
+    "bug_vs_genuine_prec": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_lo": 0.7961166989641515,
+      "ci_hi": 1.0
+    },
+    "total_leaked_to_clean": 1482,
+    "total_corrupted_true": 23153,
+    "leak_pct": 6.400898371701292,
+    "total_false_holds": 27506,
+    "total_healthy_true": 445447,
+    "false_hold_pct": 6.174920922129905,
+    "n_timeouts": 0,
+    "n_errors": 0,
+    "runtime_total_s": 181.71,
+    "runtime_max_s": 24.44
+  },
+  "headerless": {
+    "n": 3,
+    "detection": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.2076596008020477,
+      "ci_hi": 0.9385080552796037
+    },
+    "family_acc": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.2076596008020477,
+      "ci_hi": 0.9385080552796037
+    },
+    "theta_acc": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.2076596008020477,
+      "ci_hi": 0.9385080552796037
+    },
+    "verdict_acc": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_lo": 0.2076596008020477,
+      "ci_hi": 0.9385080552796037
+    },
+    "genuine_accept": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+    },
+    "bug_vs_genuine_prec": {
+      "k": 2,
+      "n": 2,
+      "rate": 1.0,
+      "ci_lo": 0.34238022750665303,
+      "ci_hi": 1.0
+    },
+    "total_leaked_to_clean": 0,
+    "total_corrupted_true": 2664,
+    "leak_pct": 0.0,
+    "total_false_holds": 0,
+    "total_healthy_true": 17336,
+    "false_hold_pct": 0.0,
+    "n_timeouts": 1,
+    "n_errors": 0,
+    "runtime_total_s": 122.69,
+    "runtime_max_s": 60.02
+  },
+  "rows": [
+    {
+      "scenario_id": "v2_lab_gen_allowlisted_light",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "genuine_change",
+      "true_family": "allowlisted_step",
+      "true_params": {
+        "factor": 1.25
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 1
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": false,
+      "theta_ok": false,
+      "verdict_ok": false,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 83,
+      "n_healthy_true": 48575,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "fail",
+      "runtime_s": 28.66,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_gen_ramp_hum",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "genuine_change",
+      "true_family": "gradual_ramp",
+      "true_params": {
+        "max_delta_pct": 0.2
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 3518,
+      "n_healthy_true": 48575,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 26.78,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_gen_seasonal_temp",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "genuine_change",
+      "true_family": "seasonal_cycle",
+      "true_params": {
+        "amplitude": 1.8,
+        "period_records": 2400,
+        "mode": "additive"
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 3518,
+      "n_healthy_true": 48575,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 20.88,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_headerless_volt_e3",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 3
+      },
+      "pred_family": "timeout",
+      "pred_params": {},
+      "pred_action": "timeout",
+      "detected": false,
+      "diag_ok": false,
+      "theta_ok": false,
+      "verdict_ok": false,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 0,
+      "is_minority": false,
+      "is_headerless": true,
+      "is_corrupt_hist": false,
+      "status": "timeout",
+      "runtime_s": 60.02,
+      "error": "timeout>60s"
+    },
+    {
+      "scenario_id": "v2_lab_hum_to_frac",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_fraction"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_fraction"
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1933,
+      "false_holds": 3518,
+      "n_healthy_true": 46642,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 24.44,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_hum_to_pct",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_percent"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_percent"
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1842,
+      "false_holds": 3518,
+      "n_healthy_true": 46733,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 21.05,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_light_e2",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 231,
+      "n_corrupted_true": 1945,
+      "false_holds": 2845,
+      "n_healthy_true": 46630,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 22.47,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_temp_c_to_f",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "affine_unit",
+      "true_params": {
+        "preset": "c_to_f"
+      },
+      "pred_family": "affine_unit",
+      "pred_params": {
+        "preset": "c_to_f",
+        "slope": 1.8,
+        "intercept": 32.0
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 1239,
+      "n_corrupted_true": 2425,
+      "false_holds": 3518,
+      "n_healthy_true": 46150,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 23.12,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_temp_c_to_k",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "affine_unit",
+      "true_params": {
+        "preset": "c_to_k"
+      },
+      "pred_family": "affine_unit",
+      "pred_params": {
+        "preset": "c_to_k",
+        "slope": 1.0,
+        "intercept": 273.15
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 12,
+      "n_corrupted_true": 2370,
+      "false_holds": 3526,
+      "n_healthy_true": 46205,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 20.38,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_temp_f_to_c",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "affine_unit",
+      "true_params": {
+        "preset": "f_to_c"
+      },
+      "pred_family": "affine_unit",
+      "pred_params": {
+        "preset": "f_to_c",
+        "slope": 0.5555555555555556,
+        "intercept": -17.77777777777778
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 2149,
+      "false_holds": 3518,
+      "n_healthy_true": 46426,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 20.55,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_voltage_e3",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 3
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 3
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 2068,
+      "false_holds": 3518,
+      "n_healthy_true": 46507,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 21.25,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_lab_voltage_em2",
+      "dataset": "intel_lab",
+      "split_group": "unseen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": -2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": -2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1993,
+      "false_holds": 3518,
+      "n_healthy_true": 46582,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 21.87,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_corrupt_hist_e2_a",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1221,
+      "false_holds": 0,
+      "n_healthy_true": 8779,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": true,
+      "status": "ok",
+      "runtime_s": 1.4,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_corrupt_hist_e2_b",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1760,
+      "false_holds": 22,
+      "n_healthy_true": 8240,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": true,
+      "status": "ok",
+      "runtime_s": 0.77,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_disc_to_frac_v42",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_fraction"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_fraction"
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 24,
+      "n_corrupted_true": 1333,
+      "false_holds": 0,
+      "n_healthy_true": 8667,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.71,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_disc_to_frac_web_minority",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_fraction"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_fraction"
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 981,
+      "false_holds": 0,
+      "n_healthy_true": 9019,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.84,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_disc_to_pct_v41",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_percent"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_percent"
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1680,
+      "false_holds": 24,
+      "n_healthy_true": 8320,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.35,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_disc_to_pct_v42",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "fraction_percent",
+      "true_params": {
+        "direction": "to_percent"
+      },
+      "pred_family": "fraction_percent",
+      "pred_params": {
+        "direction": "to_percent"
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 9,
+      "n_corrupted_true": 1259,
+      "false_holds": 0,
+      "n_healthy_true": 8741,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.76,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_gen_allowlisted_12",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "allowlisted_step",
+      "true_params": {
+        "factor": 1.12
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.47,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_gen_new_prod",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "new_producer_shift",
+      "true_params": {
+        "factor": 1.25
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.53,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_gen_ramp_22",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "gradual_ramp",
+      "true_params": {
+        "max_delta_pct": 0.22
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.53,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_gen_seasonal",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "seasonal_cycle",
+      "true_params": {
+        "amplitude": 0.14,
+        "period_records": 1200,
+        "mode": "multiplicative"
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.49,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_headerless_e2_25",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1043,
+      "false_holds": 0,
+      "n_healthy_true": 8957,
+      "is_minority": false,
+      "is_headerless": true,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 43.03,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_headerless_e2_40",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1621,
+      "false_holds": 0,
+      "n_healthy_true": 8379,
+      "is_minority": false,
+      "is_headerless": true,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 19.64,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_price_e1_v42",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 1
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 1
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1167,
+      "false_holds": 1,
+      "n_healthy_true": 8833,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.65,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_price_e2_v42",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1353,
+      "false_holds": 0,
+      "n_healthy_true": 8647,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.58,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_price_e3_v41",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 3
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 3
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1862,
+      "false_holds": 0,
+      "n_healthy_true": 8138,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.68,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_price_em2_web_minority",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": -2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": -2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1006,
+      "false_holds": 12,
+      "n_healthy_true": 8994,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.76,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_swap_v41",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "lat_lon_swap",
+      "true_params": {},
+      "pred_family": "lat_lon_swap",
+      "pred_params": {},
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 1983,
+      "false_holds": 0,
+      "n_healthy_true": 8017,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.73,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_ord_swap_web_minority",
+      "dataset": "orders",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "lat_lon_swap",
+      "true_params": {},
+      "pred_family": "lat_lon_swap",
+      "pred_params": {},
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 940,
+      "false_holds": 0,
+      "n_healthy_true": 9060,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.61,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_corrupt_hist_fare",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3535,
+      "false_holds": 0,
+      "n_healthy_true": 6465,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": true,
+      "status": "ok",
+      "runtime_s": 1.04,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_fare_e2_v1_minority",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 920,
+      "false_holds": 0,
+      "n_healthy_true": 9080,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.85,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_fare_e2_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 2
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 2
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3844,
+      "false_holds": 0,
+      "n_healthy_true": 6156,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.42,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_gen_allowlisted_fare",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "allowlisted_step",
+      "true_params": {
+        "factor": 1.18
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.71,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_gen_holiday_spike",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "holiday_spike",
+      "true_params": {
+        "factor": 1.3
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.67,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_gen_ramp_fare",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "genuine_change",
+      "true_family": "gradual_ramp",
+      "true_params": {
+        "max_delta_pct": 0.25
+      },
+      "pred_family": "genuine_change",
+      "pred_params": {},
+      "pred_action": "accept",
+      "detected": false,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 0,
+      "false_holds": 0,
+      "n_healthy_true": 10000,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.78,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_tip_e3_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "scale_pow10",
+      "true_params": {
+        "exponent": 3
+      },
+      "pred_family": "scale_pow10",
+      "pred_params": {
+        "exponent": 3
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 4,
+      "n_corrupted_true": 3535,
+      "false_holds": 0,
+      "n_healthy_true": 6465,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.15,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_ts_ms_v1_minority",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timestamp_unit",
+      "true_params": {
+        "from_unit": "s",
+        "to_unit": "ms"
+      },
+      "pred_family": "timestamp_unit",
+      "pred_params": {
+        "from_unit": "s",
+        "to_unit": "ms"
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 893,
+      "false_holds": 0,
+      "n_healthy_true": 9107,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.1,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_ts_ms_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timestamp_unit",
+      "true_params": {
+        "from_unit": "s",
+        "to_unit": "ms"
+      },
+      "pred_family": "timestamp_unit",
+      "pred_params": {
+        "from_unit": "s",
+        "to_unit": "ms"
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3762,
+      "false_holds": 0,
+      "n_healthy_true": 6238,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.25,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_ts_us_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timestamp_unit",
+      "true_params": {
+        "from_unit": "s",
+        "to_unit": "us"
+      },
+      "pred_family": "timestamp_unit",
+      "pred_params": {
+        "from_unit": "s",
+        "to_unit": "us"
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3462,
+      "false_holds": 2,
+      "n_healthy_true": 6538,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.14,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_tz_est_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timezone_offset",
+      "true_params": {
+        "offset_seconds": -18000
+      },
+      "pred_family": "timezone_offset",
+      "pred_params": {
+        "offset_seconds": -18000
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3498,
+      "false_holds": 14,
+      "n_healthy_true": 6502,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.8,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_tz_ist_v1_minority",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timezone_offset",
+      "true_params": {
+        "offset_seconds": 19800
+      },
+      "pred_family": "timezone_offset",
+      "pred_params": {
+        "offset_seconds": 19800
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 908,
+      "false_holds": 0,
+      "n_healthy_true": 9092,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 0.57,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_tz_ist_v2",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timezone_offset",
+      "true_params": {
+        "offset_seconds": 19800
+      },
+      "pred_family": "timezone_offset",
+      "pred_params": {
+        "offset_seconds": 19800
+      },
+      "pred_action": "heal",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 3801,
+      "false_holds": 0,
+      "n_healthy_true": 6199,
+      "is_minority": false,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.1,
+      "error": ""
+    },
+    {
+      "scenario_id": "v2_tlc_tz_p08_v1_minority",
+      "dataset": "nyc_tlc",
+      "split_group": "seen",
+      "kind": "corruption",
+      "true_family": "timezone_offset",
+      "true_params": {
+        "offset_seconds": 28800
+      },
+      "pred_family": "timezone_offset",
+      "pred_params": {
+        "offset_seconds": 28800
+      },
+      "pred_action": "quarantine",
+      "detected": true,
+      "diag_ok": true,
+      "theta_ok": true,
+      "verdict_ok": true,
+      "leaked_to_clean": 0,
+      "n_corrupted_true": 780,
+      "false_holds": 15,
+      "n_healthy_true": 9220,
+      "is_minority": true,
+      "is_headerless": false,
+      "is_corrupt_hist": false,
+      "status": "ok",
+      "runtime_s": 1.32,
+      "error": ""
+    }
+  ]
+}

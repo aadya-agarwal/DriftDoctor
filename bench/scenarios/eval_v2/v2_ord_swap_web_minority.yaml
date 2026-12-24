@@ -1,0 +1,17 @@
+id: v2_ord_swap_web_minority
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 6050
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20010
+description: lat/lon swapped on minority producer web.

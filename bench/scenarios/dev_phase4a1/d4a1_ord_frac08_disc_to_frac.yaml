@@ -1,0 +1,16 @@
+id: d4a1_ord_frac08_disc_to_frac
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_fraction
+start_index: 5500
+affected_fraction: 0.08
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41007
+description: Low 8% affected fraction headerless discount_pct to fraction.

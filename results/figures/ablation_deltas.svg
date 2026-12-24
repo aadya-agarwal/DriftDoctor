@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="860" height="380" fill="#ffffff" rx="8"/>
+<text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Phase 5 Ablations (Dev Scenarios)</text>
+<line x1="70" y1="294.0" x2="830" y2="294.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="298.0" text-anchor="end" font-size="11" fill="#6b7280">0%</text>
+<line x1="70" y1="236.0" x2="830" y2="236.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="240.0" text-anchor="end" font-size="11" fill="#6b7280">25%</text>
+<line x1="70" y1="178.0" x2="830" y2="178.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="182.0" text-anchor="end" font-size="11" fill="#6b7280">50%</text>
+<line x1="70" y1="120.0" x2="830" y2="120.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="124.0" text-anchor="end" font-size="11" fill="#6b7280">75%</text>
+<line x1="70" y1="62.0" x2="830" y2="62.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="66.0" text-anchor="end" font-size="11" fill="#6b7280">100%</text>
+<rect x="87.7" y="62.0" width="28.4" height="232.0" fill="#2563eb" rx="2"/>
+<text x="101.9" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="118.1" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="132.3" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="148.5" y="274.7" width="28.4" height="19.3" fill="#ef4444" rx="2"/>
+<text x="162.7" y="270.7" text-anchor="middle" font-size="9" fill="#374151">8.3</text>
+<text x="133.3" y="314" text-anchor="middle" font-size="11" fill="#374151">full</text>
+<rect x="214.4" y="143.9" width="28.4" height="150.1" fill="#2563eb" rx="2"/>
+<text x="228.6" y="139.9" text-anchor="middle" font-size="9" fill="#374151">64.7</text>
+<rect x="244.8" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="259.0" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="275.2" y="274.7" width="28.4" height="19.3" fill="#ef4444" rx="2"/>
+<text x="289.4" y="270.7" text-anchor="middle" font-size="9" fill="#374151">8.3</text>
+<text x="260.0" y="314" text-anchor="middle" font-size="11" fill="#374151">no verdict</text>
+<rect x="341.1" y="89.3" width="28.4" height="204.7" fill="#2563eb" rx="2"/>
+<text x="355.3" y="85.3" text-anchor="middle" font-size="9" fill="#374151">88.2</text>
+<rect x="371.5" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="385.7" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="401.9" y="231.3" width="28.4" height="62.7" fill="#ef4444" rx="2"/>
+<text x="416.1" y="227.3" text-anchor="middle" font-size="9" fill="#374151">27.0</text>
+<text x="386.7" y="314" text-anchor="middle" font-size="11" fill="#374151">no mixture attribution</text>
+<rect x="467.7" y="62.0" width="28.4" height="232.0" fill="#2563eb" rx="2"/>
+<text x="481.9" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="498.1" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="512.3" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="528.5" y="274.7" width="28.4" height="19.3" fill="#ef4444" rx="2"/>
+<text x="542.7" y="270.7" text-anchor="middle" font-size="9" fill="#374151">8.3</text>
+<text x="513.3" y="314" text-anchor="middle" font-size="11" fill="#374151">no calibration</text>
+<rect x="594.4" y="62.0" width="28.4" height="232.0" fill="#2563eb" rx="2"/>
+<text x="608.6" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="624.8" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="639.0" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="655.2" y="274.7" width="28.4" height="19.3" fill="#ef4444" rx="2"/>
+<text x="669.4" y="270.7" text-anchor="middle" font-size="9" fill="#374151">8.3</text>
+<text x="640.0" y="314" text-anchor="middle" font-size="11" fill="#374151">no segment r4</text>
+<rect x="721.1" y="62.0" width="28.4" height="232.0" fill="#2563eb" rx="2"/>
+<text x="735.3" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="751.5" y="62.0" width="28.4" height="232.0" fill="#10b981" rx="2"/>
+<text x="765.7" y="58.0" text-anchor="middle" font-size="9" fill="#374151">100.0</text>
+<rect x="781.9" y="272.5" width="28.4" height="21.5" fill="#ef4444" rx="2"/>
+<text x="796.1" y="268.5" text-anchor="middle" font-size="9" fill="#374151">9.3</text>
+<text x="766.7" y="314" text-anchor="middle" font-size="11" fill="#374151">no lookback</text>
+<rect x="70" y="352" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="86" y="362" font-size="11" fill="#374151">Verdict %</text>
+<rect x="190" y="352" width="12" height="12" fill="#10b981" rx="2"/>
+<text x="206" y="362" font-size="11" fill="#374151">Genuine Accept %</text>
+<rect x="338" y="352" width="12" height="12" fill="#ef4444" rx="2"/>
+<text x="354" y="362" font-size="11" fill="#374151">Leaked %</text>
+</svg>

@@ -1,0 +1,15 @@
+id: nyc_tlc_tz_ist
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns: [pickup_ts]
+params:
+  offset_seconds: 19800
+start_index: 5500
+affected_producers: [vendor-1]
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 102
+description: "Vendor 1 shifts pickup_ts from UTC to IST (+05:30 / +19800s)."

@@ -1,0 +1,21 @@
+id: conc_ord_price_v42_and_swap_v41
+dataset: orders
+seed: 45002
+description: 'Concurrent: price x100 on app-v4.2 AND lat/lon swap on app-v4.1.'
+legs:
+- family: scale_pow10
+  columns:
+  - price
+  params:
+    exponent: 2
+  start_index: 5200
+  affected_producers:
+  - app-v4.2
+- family: lat_lon_swap
+  columns:
+  - lat
+  - lon
+  params: {}
+  start_index: 5400
+  affected_producers:
+  - app-v4.1

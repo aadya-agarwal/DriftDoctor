@@ -1,0 +1,17 @@
+id: eval_ord_lat_lon_swap
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 6000
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9005
+description: Swapped lat/lon coordinates on orders.

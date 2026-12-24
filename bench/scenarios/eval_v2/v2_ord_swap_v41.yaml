@@ -1,0 +1,17 @@
+id: v2_ord_swap_v41
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 5650
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20009
+description: lat/lon swapped on app-v4.1.

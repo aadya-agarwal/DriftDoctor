@@ -1,0 +1,18 @@
+id: dev_tlc_ts_us_vendor-1
+dataset: nyc_tlc
+kind: corruption
+family: timestamp_unit
+columns:
+- pickup_ts
+params:
+  from_unit: s
+  to_unit: us
+start_index: 5339
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 1039
+description: Dev timestamp_unit s->us on nyc_tlc.pickup_ts

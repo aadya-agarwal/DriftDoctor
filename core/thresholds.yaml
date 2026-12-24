@@ -1,0 +1,111 @@
+# Centralized DriftDoctor tuned thresholds (Phase 4a.1).
+# Every entry carries a one-line comment explaining what it does and which dev set it was tuned on.
+# Pure configuration loaded by core/thresholds.py (no bench/kafka/streaming dependencies).
+
+detect:
+  default_window_records: 500        # Default record count per detection window (tuned on dev/ 64 scenarios).
+  default_global_delta: 0.001        # Global FPR budget delta split across 3 metrics under R1 (dev/ 64).
+  ks_alpha: 0.005                    # Asymptotic KS p-value cutoff for ks_sensitive guard (dev/ 64).
+  ks_pvalue_fast_cutoff: 0.20        # Skip asymptotic p-value calc when KS D is below this value (dev_phase4/).
+  ks_sensitive_min_ks: 0.22          # Min KS statistic D to fire ks_sensitive fallback guard (dev/ + dev_phase4/).
+  ks_sensitive_min_wrel: 0.85        # Min relative Wasserstein for ks_sensitive magnitude gate (dev_phase4/; checked in 4a.1).
+  ks_sensitive_min_cusum: 0.85       # Min log10 CUSUM stat for ks_sensitive magnitude gate (dev_phase4/; checked in 4a.1).
+  cusum_slack: 0.25                  # Slack subtracted from standardized log10 median shift in CUSUM (dev/ 64).
+  fallback_ks_threshold: 0.22        # Fallback KS threshold when fewer than 3 history windows exist (dev/ 64).
+  fallback_wrel_threshold: 0.85      # Fallback relative Wasserstein threshold when history < 3 windows (dev/ 64).
+  fallback_cusum_threshold: 1.00     # Fallback CUSUM threshold when history < 3 windows (dev/ 64).
+  adf_pvalue_alpha: 0.05             # ADF stationarity p-value cutoff before diff/log transform (dev/ 64).
+  adf_min_series_len: 8              # Min history length required to run ADF test (dev/ 64).
+
+attribute:
+  bic_gain_strong: 40.0              # Strong BIC gain (1 vs k GMM) alone confirming mixed units (dev_phase4/ headerless).
+  bic_gain_moderate: 20.0            # Moderate BIC gain when corroborated by BC or Bray-Curtis (dev/ 64 + dev_phase4/).
+  bimodality_coeff_threshold: 0.48   # Sarle bimodality coefficient corroborating moderate BIC gain (dev/ 64).
+  bray_curtis_sep_threshold: 0.50    # Bray-Curtis split separation corroborating moderate BIC gain (dev/ 64).
+  ambiguity_band_low: 0.08           # Lower posterior P(corrupted|x) sending headerless rows to quarantine (dev_phase4/).
+  ambiguity_band_high: 0.85          # Upper posterior P(corrupted|x) above which rows count as corrupted (dev_phase4/).
+  outlier_max_over_med_ratio: 2.5    # Max/median severity ratio triggering extreme-outlier isolation (dev/ 64).
+  outlier_cutoff_med_mult: 2.2       # Median multiplier in header outlier cutoff (dev/ 64).
+  outlier_cutoff_max_frac: 0.35      # Fraction of max severity floor in header outlier cutoff (dev/ 64).
+  em_iterations: 15                  # Fixed-offset 2-Gaussian EM iterations for mixture posteriors (dev/ 64).
+  em_min_samples: 30                 # Min samples to run GMM mixed-unit precheck (dev/ 64).
+  gmm_max_components: 4              # Max GMM components tested in BIC sweep (dev/ 64).
+  gmm_n_init: 2                      # Random restarts per GMM fit in mixed_unit_precheck (dev_phase4a1 speed).
+  gmm_max_iter: 100                  # Max EM iterations per GMM fit in mixed_unit_precheck (dev_phase4/).
+  gmm_free_n_init: 3                 # Random restarts for free 2-component GMM fallback (dev/ 64).
+  gmm_refit_every_windows: 6         # Re-run full BIC GMM only every K windows per active headerless incident (dev_phase4/).
+
+segment_discovery:
+  min_segment_records: 15            # Min records per segment slice in R4 search (dev_phase3/).
+  max_unique_values: 64              # Max cardinality allowed for R4 segment key candidates (dev_phase3/).
+  isolation_score_min: 1.5           # Min R4 gap/(healthy+0.15) score to trust segment over mixture (dev_phase4/).
+
+diagnose:
+  n_boot: 12                         # Bootstrap resamples for raw confidence stability (dev_phase4/ speed).
+  boot_sample_cap: 200               # Max records sampled per bootstrap draw (dev_phase4/ speed).
+  boot_skip_min_score: 0.25          # Skip bootstrap if hypothesis score is below this (dev_phase4/ speed).
+  boot_skip_max_residual: 1.5        # Skip bootstrap if hypothesis residual exceeds this (dev_phase4/ speed).
+  step_ramp_rel_trend: 0.04          # Min relative monotonic trend to flag a gradual ramp (dev/ 64).
+  step_ramp_corr_min: 0.70           # Min |corr| with time index to classify drift as ramp (dev/ 64).
+  tz_duration_delta_min_s: 1800.0    # Min cross-column duration shift (s) for TZ context bonus (dev/ 64).
+  tz_gap_delta_min_s: 1800.0         # Min event-produce gap shift (s) for TZ context bonus (dev/ 64).
+  tz_context_bonus_min: 0.30         # Min TZ context bonus to accept timezone_offset over clock advance (dev_phase3/).
+  tz_resid_max_hours: 0.75           # Max residual hours when TZ context bonus is absent (dev/ 64).
+  no_change_d_base_cutoff: 0.12      # Relative Wasserstein below which no_change scores 1.0 (dev/ 64).
+
+verdict:
+  auto_heal_confidence: 0.95         # Min calibrated confidence for automatic healing (dev/ 64).
+  quarantine_min_confidence: 0.70    # Min calibrated confidence to propose fix in quarantine (dev/ 64).
+  auto_heal_min_bug_likelihood: 0.65 # Min bug_likelihood required for auto-heal (dev/ 64).
+  auto_heal_min_score: 0.60          # Min distance-reduction score required for auto-heal (dev/ 64).
+  quarantine_min_bug_likelihood: 0.45 # Min bug_likelihood to propose invertible fix in quarantine (dev/ 64).
+  genuine_ramp_max_sharpness: 0.35   # Max step sharpness for global gradual-ramp genuine override (dev/ 64).
+  genuine_ramp_max_rule_violation: 0.05 # Max domain-rule violation rate for genuine-ramp override (dev/ 64).
+  rule_evidence_trigger: 0.20        # Min violation rate before fix to claim strong R3 evidence (dev/ 64).
+
+families:
+  scale_pow10_max_log10_residual: 0.18 # Max |raw_k - round(raw_k)| to accept power-of-10 exponent (dev/ 64).
+  affine_unit_max_preset_residual: 0.25 # Max relative median quantile error to snap affine preset (dev_phase4/).
+  linear_scale_min_rel_shift: 0.08   # Min |slope-1| + |intercept|/scale to propose arbitrary linear_scale (dev_phase4b/).
+  linear_scale_max_residual: 0.20    # Max relative quantile error for arbitrary linear_scale fit (dev_phase4b/).
+  sign_flip_max_ref_neg_frac: 0.03   # Skip sign_flip when >=3% negative values were already normal (dev_phase4b/).
+  sign_flip_min_new_neg_frac: 0.25   # Require >=25% negative values to diagnose sign_flip vs small refunds (dev_phase4b/).
+  sign_flip_max_mag_residual: 0.35   # Max relative median mismatch between |-new_neg| and ref_pos (dev_phase4b/).
+  sentinel_min_freq_jump: 0.15       # Min spike jump in repeated sentinel fraction to trigger alert (dev_phase4b/).
+  sentinel_zero_already_normal_frac: 0.05 # Skip 0.0 sentinel flag if zeros were already >=5% of baseline (dev_phase4b/).
+  cat_remap_min_unseen_mass: 0.15    # Min fraction of unseen tokens for category_remap detection (dev_phase4b/).
+  cat_remap_min_lost_mass: 0.15      # Min lost baseline category share separating remap from addition (dev_phase4b/).
+  trunc_min_coarse_frac: 0.85        # Min fraction rounded to <=d decimals to flag truncation_rounding (dev_phase4b/).
+  trunc_min_coarse_gain: 0.25        # Min jump in coarse decimal fraction vs clean baseline (dev_phase4b/).
+
+streaming:
+  window_records: 500                # Record-count window trigger per producer (dev_phase3/).
+  window_max_seconds: 600            # Max event-time span before closing a low-traffic window (dev_phase3/).
+  min_records_on_time_close: 40      # Min buffered records needed to close on time limit (dev_phase3/).
+  warmup_windows: 2                  # Clean windows required per producer before local detection (dev_phase3/).
+  cohort_min_records: 400            # Clean records pooled across producers before freezing cohort prior (dev_phase4/).
+  cohort_pregate_z_log: 0.70         # Cold-start pre-gate min log10 shift before running diagnosis (dev_phase4/).
+  cohort_pregate_z_raw: 3.5          # Cold-start pre-gate min robust-z shift before running diagnosis (dev_phase4/).
+  cohort_decisive_min_score: 0.72    # Min score for decisive cohort cold-start rejection (dev_phase4/).
+  cohort_decisive_max_residual: 0.25 # Max residual for decisive cohort cold-start rejection (dev_phase4/).
+  changepoint_z_threshold: 2.8       # Per-record z threshold for in-window change-point tail split (dev_phase4/).
+  changepoint_min_tail: 3            # Min consecutive-style tail rows for change-point split (dev_phase4/).
+  changepoint_tail_rate_min: 0.65    # Min flagged fraction in candidate corrupted tail (dev_phase4/).
+  changepoint_gap_min: 0.45          # Min tail_rate - prefix_rate gap for change-point split (dev_phase4/).
+  match_log_mad_mult: 2.2            # Log10 MAD multiplier to flag a lookback row as matching corruption (dev_phase4/).
+  match_log_abs_min: 0.35            # Min absolute log10 deviation for lookback inverse match (dev_phase4/).
+  match_log_inv_improvement: 0.25    # Min log10 distance improvement under T^-1 to flag row (dev_phase4/).
+  match_zero_active_frac: 0.60       # Non-zero match fraction triggering zero-row inclusion in span (dev_phase4/).
+  match_zero_full_frac: 0.80         # Non-zero match fraction marking full window incl. zeros (dev_phase4/).
+  match_affine_scale_mult: 2.5       # Raw robust-scale multiplier for affine lookback match (dev_phase4/).
+  match_affine_abs_min: 5.0          # Min absolute deviation for affine lookback match (dev_phase4/).
+  match_affine_inv_improvement: 3.0  # Min raw distance improvement under affine T^-1 to flag row (dev_phase4/).
+  poison_guard_cusum_min: 1.5        # Skip baseline merge on unconfirmed accept above this CUSUM (dev_phase4/).
+  poison_guard_wrel_min: 0.90        # Skip baseline merge on unconfirmed accept above this w_rel (dev_phase4/).
+  illuminance_min_abs_exponent: 2    # Require |exp| >= 2 on illuminance/lux scale_pow10 alerts (dev_phase4/).
+  illuminance_hourly_z_min: 1.2      # Min log10 z vs same-hour baseline for illuminance alerts (dev_phase4a1).
+  illuminance_peer_range_margin: 0.45 # Log10 margin around current-hour peer [q05,q95] envelope (dev_phase4a1).
+  illuminance_persist_windows: 2     # Consecutive anomalous windows before alerting illuminance scale bug (dev_phase4a1).
+  illuminance_sync_producers_min: 3  # Min distinct sensors shifting together indicating global day/night (dev_phase4a1).
+  max_lookback_windows: 2            # Max pending windows held before forced emit to cap clean delay (dev_phase4a1).
+  max_lookback_delay_seconds: 1200   # Max event-time age (s) a pending window may be held before emit (dev_phase4a1).

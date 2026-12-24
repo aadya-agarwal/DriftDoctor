@@ -1,0 +1,15 @@
+id: d4_tlc_gen_fare_hike
+dataset: nyc_tlc
+kind: genuine_change
+family: allowlisted_step
+columns:
+- fare_amount
+params:
+  factor: 1.16
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 40015
+description: 'Dev4 genuine: allowlisted +16% fare hike across all vendors.'

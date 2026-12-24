@@ -1,0 +1,15 @@
+id: d4_ord_gen_price_ramp
+dataset: orders
+kind: genuine_change
+family: gradual_ramp
+columns:
+- price
+params:
+  max_delta_pct: 0.25
+start_index: 5400
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 40014
+description: 'Dev4 genuine: gradual +25% price rise across all producers.'

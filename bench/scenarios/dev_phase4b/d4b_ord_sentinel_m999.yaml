@@ -1,0 +1,19 @@
+id: d4b_ord_sentinel_m999
+dataset: orders
+kind: corruption
+family: sentinel_injection
+columns:
+- price
+params:
+  sentinel_value: -999.0
+  injection_fraction: 0.4
+  seed: 42004
+start_index: 5300
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 42004
+description: 'Dev4b: sentinel -999 injection on orders.price.'

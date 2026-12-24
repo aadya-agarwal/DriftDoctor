@@ -1,0 +1,16 @@
+id: eval_ord_headerless_x100
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 6000
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 9006
+description: Headerless 30% mixed-stream x100 corruption (region preserved).

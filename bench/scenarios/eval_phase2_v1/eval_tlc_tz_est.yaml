@@ -1,0 +1,17 @@
+id: eval_tlc_tz_est
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: -18000
+start_index: 5500
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9015
+description: 'TZ test: NYC TLC pickup_ts shifted -05:00 (EST).'

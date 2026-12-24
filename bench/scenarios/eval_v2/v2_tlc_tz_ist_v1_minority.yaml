@@ -1,0 +1,17 @@
+id: v2_tlc_tz_ist_v1_minority
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: 19800
+start_index: 5450
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20026
+description: 'TZ minority vendor-1: pickup_ts +05:30 (IST).'

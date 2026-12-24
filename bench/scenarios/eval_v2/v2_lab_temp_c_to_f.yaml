@@ -1,0 +1,18 @@
+id: v2_lab_temp_c_to_f
+dataset: intel_lab
+kind: corruption
+family: affine_unit
+columns:
+- temperature
+params:
+  preset: c_to_f
+start_index: 5500
+affected_producers:
+- mote-23
+- mote-24
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20033
+description: "Unseen: temperature \xB0C -> \xB0F on fresh motes 23, 24."

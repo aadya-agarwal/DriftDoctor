@@ -1,0 +1,16 @@
+id: dev_ord_scale_e2_mix50
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 5800
+affected_fraction: 0.5
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 1016
+description: Dev headerless 50% x100 on orders.price

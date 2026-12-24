@@ -4,7 +4,7 @@ Catch *semantic* data corruption in streaming pipelines (₹ sent as paise, seco
 
 ## Status
 
-**Phase 0 (Scaffold)** complete: repository structure, root `docker-compose.yml` stack (all 6 services verified healthy), CI workflow, dataset download scripts, and scaffold tests.
+**Phase 3 (Streaming)** complete: producer-keyed buffered operator (`streaming/operators.py`), R4 conditional segment discovery (`core/segment_discovery.py`), plain-Python Kafka runner with Prometheus metrics (`:8000/metrics`) and commit-after-Iceberg offset semantics, path-style SeaweedFS Iceberg sink + Postgres incident store, and optional PyFlink adapter (`streaming/flink_job/`; see honest Windows notes there).
 
 ## Quick start (local)
 
@@ -50,11 +50,39 @@ Raw datasets are cached under `data/` (gitignored — never commit downloaded da
 # Verify endpoint reachability
 uv run python -m bench.data.verify_urls
 
-# Download small samples
+# Download samples (NYC TLC: 10k rows; Intel Lab: 50k chronologically sorted rows)
 uv run python -m bench.data.download_nyc_tlc --sample --record-checksum
 uv run python -m bench.data.download_intel_lab --sample --record-checksum
 uv run python -m bench.data.download_open_meteo --sample
 uv run python -m bench.data.sample_coinbase_ws --count 20
+```
+
+## Run a scenario
+
+Run these PowerShell commands from the repo root:
+
+```powershell
+# 1. Start the local stack (Kafka, Schema Registry, SeaweedFS S3, Postgres, Prometheus, Grafana)
+docker compose up -d --wait
+
+# 2. Dry-run a scenario locally (validates Avro encoding + writes separate ground truth, no Kafka)
+uv run python -m bench.replay.replayer --scenario bench/scenarios/orders_scale_x100_v42.yaml --dry-run
+
+# 3. Replay a scenario live into Kafka + Schema Registry (use a fresh topic per clean verification run)
+uv run python -m bench.replay.replayer `
+  --scenario bench/scenarios/orders_scale_x100_v42.yaml `
+  --topic driftdoctor.orders.demo `
+  --rate 500
+
+# 4. Consume back from Kafka and verify every message against ground_truth.parquet
+uv run python -m bench.replay.verify_run --run-dir data/runs/orders_scale_x100_v42
+```
+
+For real-dataset scenarios (after downloading samples above):
+
+```powershell
+uv run python -m bench.replay.replayer --scenario bench/scenarios/nyc_tlc_ts_unit_ms.yaml --dry-run
+uv run python -m bench.replay.replayer --scenario bench/scenarios/intel_lab_temp_c_to_f.yaml --dry-run
 ```
 
 ## Configuration & safety

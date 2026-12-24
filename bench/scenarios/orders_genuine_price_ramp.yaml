@@ -1,0 +1,14 @@
+id: orders_genuine_price_ramp
+dataset: orders
+kind: genuine_change
+family: gradual_ramp
+columns: [price]
+params:
+  max_delta_pct: 0.25
+start_index: 5500
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 301
+description: "Genuine gradual +25% price inflation ramp across all producers."

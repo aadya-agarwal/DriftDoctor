@@ -1,0 +1,17 @@
+id: eval_tlc_fare_x100
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5500
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9011
+description: NYC TLC fare_amount sent in cents (x100) by vendor-2.

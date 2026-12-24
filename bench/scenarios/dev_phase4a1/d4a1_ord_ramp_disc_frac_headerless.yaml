@@ -1,0 +1,16 @@
+id: d4a1_ord_ramp_disc_frac_headerless
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_fraction
+start_index: 5200
+affected_fraction: 0.45
+shape: ramp
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41002
+description: Headerless ramp rollout of discount_pct %->fraction.

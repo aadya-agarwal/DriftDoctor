@@ -1,0 +1,18 @@
+id: d4b_ord_linscale_v42
+dataset: orders
+kind: corruption
+family: linear_scale
+columns:
+- price
+params:
+  slope: 1.25
+  intercept: 15.0
+start_index: 5300
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 42001
+description: 'Dev4b: linear_scale (1.25x + 15) on orders.price.'

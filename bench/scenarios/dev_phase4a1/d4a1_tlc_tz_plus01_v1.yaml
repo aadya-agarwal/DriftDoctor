@@ -1,0 +1,17 @@
+id: d4a1_tlc_tz_plus01_v1
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: 3600
+start_index: 5400
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 41012
+description: Minority vendor-1 subtle +1h timezone shift (+3600s).

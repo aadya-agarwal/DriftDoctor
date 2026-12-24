@@ -1,0 +1,21 @@
+id: conc_tlc_fare_and_tip_same_vendor
+dataset: nyc_tlc
+seed: 45005
+description: 'Concurrent same producer: fare x100 AND tip /100 on vendor-1.'
+legs:
+- family: scale_pow10
+  columns:
+  - fare_amount
+  params:
+    exponent: 2
+  start_index: 5300
+  affected_producers:
+  - vendor-1
+- family: scale_pow10
+  columns:
+  - tip_amount
+  params:
+    exponent: -2
+  start_index: 5300
+  affected_producers:
+  - vendor-1

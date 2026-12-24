@@ -1,0 +1,17 @@
+id: v2_tlc_tip_e3_v2
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- tip_amount
+params:
+  exponent: 3
+start_index: 5600
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20021
+description: tip_amount x1000 on majority vendor-2.

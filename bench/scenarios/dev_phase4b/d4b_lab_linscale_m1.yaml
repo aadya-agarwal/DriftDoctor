@@ -1,0 +1,18 @@
+id: d4b_lab_linscale_m1
+dataset: intel_lab
+kind: corruption
+family: linear_scale
+columns:
+- temperature
+params:
+  slope: 1.4
+  intercept: 5.0
+start_index: 5500
+affected_producers:
+- mote-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 42009
+description: 'Dev4b: linear_scale drift on dev mote-1.'

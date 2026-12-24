@@ -1,0 +1,16 @@
+id: d4_ord_headerless_x100_25
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 5750
+affected_fraction: 0.25
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 40010
+description: 'Dev4 leakage stress: headerless 25% price x100.'

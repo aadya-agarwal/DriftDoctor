@@ -1,0 +1,17 @@
+id: v2_ord_disc_to_frac_v42
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_fraction
+start_index: 5700
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20005
+description: discount_pct sent as 0-1 fraction on app-v4.2.

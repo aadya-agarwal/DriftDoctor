@@ -1,0 +1,18 @@
+id: v2_lab_hum_to_pct
+dataset: intel_lab
+kind: corruption
+family: fraction_percent
+columns:
+- humidity
+params:
+  direction: to_percent
+start_index: 5750
+affected_producers:
+- mote-25
+- mote-26
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20040
+description: 'Unseen: humidity x100 on fresh motes 25, 26.'

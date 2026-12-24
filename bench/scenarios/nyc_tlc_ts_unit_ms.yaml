@@ -1,0 +1,16 @@
+id: nyc_tlc_ts_unit_ms
+dataset: nyc_tlc
+kind: corruption
+family: timestamp_unit
+columns: [pickup_ts]
+params:
+  from_unit: s
+  to_unit: ms
+start_index: 5500
+affected_producers: [vendor-2]
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 101
+description: "Vendor 2 starts emitting pickup_ts in epoch milliseconds instead of seconds."

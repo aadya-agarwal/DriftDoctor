@@ -1,0 +1,18 @@
+id: eval_tlc_ts_ms
+dataset: nyc_tlc
+kind: corruption
+family: timestamp_unit
+columns:
+- pickup_ts
+params:
+  from_unit: s
+  to_unit: ms
+start_index: 5500
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9012
+description: NYC TLC pickup_ts emitted in ms instead of s by vendor-2.

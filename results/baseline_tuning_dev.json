@@ -1,0 +1,25 @@
+{
+  "tuned_on": [
+    "C:\\Users\\aadya\\Projects\\DriftDoctor\\bench\\scenarios\\dev",
+    "C:\\Users\\aadya\\Projects\\DriftDoctor\\bench\\scenarios\\dev_phase4"
+  ],
+  "datasets": [
+    "orders",
+    "nyc_tlc"
+  ],
+  "n_dev_scenarios": 74,
+  "chosen": {
+    "static_quantile_pad": 0.01,
+    "static_min_violation_frac": 0.02,
+    "ks_alpha": 0.0001,
+    "iforest_contamination": 0.05,
+    "iforest_min_flag_frac": 0.15,
+    "avh_delta_budget": 0.01
+  },
+  "objectives": {
+    "static_range": 0.3148148148148148,
+    "ks_only": 0.6,
+    "isolation_forest": 0.8703703703703703,
+    "avh_fpr_bounded": 0.6462962962962963
+  }
+}

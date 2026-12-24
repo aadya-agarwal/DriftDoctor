@@ -1,0 +1,20 @@
+id: v2_tlc_corrupt_hist_fare
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5600
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20029
+description: 'R2: corrupted history [1200, 2200) on nyc_tlc.fare_amount.'
+corrupted_history_window:
+- 1200
+- 2200

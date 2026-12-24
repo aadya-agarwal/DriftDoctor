@@ -1,0 +1,17 @@
+id: eval_ord_currency_x1000
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 3
+start_index: 6100
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 9002
+description: Currency scaled x1000 on orders.price.

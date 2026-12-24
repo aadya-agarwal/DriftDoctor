@@ -1,0 +1,15 @@
+id: dev3_lab_light_x100_2motes
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns: [light]
+params:
+  exponent: 2
+start_index: 5500
+affected_producers: [mote-3, mote-8]
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 30002
+description: "Phase 3 dev scenario mirroring x100 on 2/54 motes for naturally wide column light."

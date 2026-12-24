@@ -1,0 +1,15 @@
+id: eval_ord_genuine_allowlisted
+dataset: orders
+kind: genuine_change
+family: allowlisted_step
+columns:
+- price
+params:
+  factor: 1.18
+start_index: 5500
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 9009
+description: 'R6 test: allowlisted +18% catalog repricing across all producers.'

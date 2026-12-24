@@ -1,0 +1,17 @@
+id: v2_ord_disc_to_pct_v41
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_percent
+start_index: 6200
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20008
+description: 'x100 ambiguity (percent): app-v4.1 discount_pct x100.'

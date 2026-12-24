@@ -1,0 +1,18 @@
+id: d4b_tlc_round_fare_v1
+dataset: nyc_tlc
+kind: corruption
+family: truncation_rounding
+columns:
+- fare_amount
+params:
+  decimals: 0
+  mode: round
+start_index: 5400
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 42010
+description: 'Dev4b: integer rounding bug on nyc_tlc.fare_amount.'

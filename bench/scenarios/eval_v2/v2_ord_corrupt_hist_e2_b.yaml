@@ -1,0 +1,20 @@
+id: v2_ord_corrupt_hist_e2_b
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 6100
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20014
+description: 'R2: corrupted history [2000, 3000) before x100 bug.'
+corrupted_history_window:
+- 2000
+- 3000

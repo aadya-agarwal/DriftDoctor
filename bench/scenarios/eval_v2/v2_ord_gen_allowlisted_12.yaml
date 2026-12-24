@@ -1,0 +1,15 @@
+id: v2_ord_gen_allowlisted_12
+dataset: orders
+kind: genuine_change
+family: allowlisted_step
+columns:
+- price
+params:
+  factor: 1.12
+start_index: 5600
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 20016
+description: 'R6: allowlisted +12% repricing across all producers.'

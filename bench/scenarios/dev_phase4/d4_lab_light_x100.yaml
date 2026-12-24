@@ -1,0 +1,18 @@
+id: d4_lab_light_x100
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- light
+params:
+  exponent: 2
+start_index: 5500
+affected_producers:
+- mote-1
+- mote-7
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 40005
+description: 'Dev4 Intel Lab: light x100 on motes 1, 7.'

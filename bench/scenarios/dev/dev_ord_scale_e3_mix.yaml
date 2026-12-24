@@ -1,0 +1,17 @@
+id: dev_ord_scale_e3_mix
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 3
+start_index: 5315
+affected_producers: null
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 1015
+description: Dev scale_pow10 exponent=3 on orders.price

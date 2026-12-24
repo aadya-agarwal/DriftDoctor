@@ -1,0 +1,15 @@
+id: dev3_ord_headerless_region_x100
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns: [price]
+params:
+  exponent: 2
+start_index: 5500
+affected_fraction: 1.0
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 30003
+description: "Phase 3 dev scenario: headerless stream with region=north corrupted x100 (R4 test)."

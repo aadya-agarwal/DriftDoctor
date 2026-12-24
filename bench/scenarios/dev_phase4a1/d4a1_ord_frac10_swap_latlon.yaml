@@ -1,0 +1,16 @@
+id: d4a1_ord_frac10_swap_latlon
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 5500
+affected_fraction: 0.1
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 41010
+description: Low 10% affected fraction headerless lat/lon swap.

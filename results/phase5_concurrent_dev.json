@@ -1,0 +1,145 @@
+{
+  "n_scenarios": 6,
+  "legs_stat": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "ci_lo": 0.7575059933447592,
+    "ci_hi": 1.0
+  },
+  "r5_conserved_all": true,
+  "scenarios": [
+    {
+      "scenario_id": "conc_lab_temp_m1_and_volt_m45",
+      "dataset": "intel_lab",
+      "legs": [
+        {
+          "col": "temperature",
+          "producers": [
+            "mote-1"
+          ],
+          "family": "affine_unit",
+          "ok": true
+        },
+        {
+          "col": "voltage",
+          "producers": [
+            "mote-45"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "conc_ord_price_v42_and_disc_web",
+      "dataset": "orders",
+      "legs": [
+        {
+          "col": "price",
+          "producers": [
+            "app-v4.2"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        },
+        {
+          "col": "discount_pct",
+          "producers": [
+            "web"
+          ],
+          "family": "fraction_percent",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "conc_ord_price_v42_and_swap_v41",
+      "dataset": "orders",
+      "legs": [
+        {
+          "col": "price",
+          "producers": [
+            "app-v4.2"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        },
+        {
+          "col": "lat",
+          "producers": [
+            "app-v4.1"
+          ],
+          "family": "lat_lon_swap",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "conc_ord_same_col_diff_exp",
+      "dataset": "orders",
+      "legs": [
+        {
+          "col": "price",
+          "producers": [
+            "app-v4.2"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        },
+        {
+          "col": "price",
+          "producers": [
+            "web"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "conc_tlc_fare_and_tip_same_vendor",
+      "dataset": "nyc_tlc",
+      "legs": [
+        {
+          "col": "fare_amount",
+          "producers": [
+            "vendor-1"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        },
+        {
+          "col": "tip_amount",
+          "producers": [
+            "vendor-1"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario_id": "conc_tlc_fare_v2_and_tz_v1",
+      "dataset": "nyc_tlc",
+      "legs": [
+        {
+          "col": "fare_amount",
+          "producers": [
+            "vendor-2"
+          ],
+          "family": "scale_pow10",
+          "ok": true
+        },
+        {
+          "col": "pickup_ts",
+          "producers": [
+            "vendor-1"
+          ],
+          "family": "timezone_offset",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

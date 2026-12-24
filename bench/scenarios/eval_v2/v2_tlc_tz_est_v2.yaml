@@ -1,0 +1,17 @@
+id: v2_tlc_tz_est_v2
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: -18000
+start_index: 5650
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 20027
+description: 'TZ: pickup_ts -05:00 (EST) on majority vendor-2.'

@@ -1,0 +1,17 @@
+id: d4a1_ord_ramp_price_x100_v42
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 5200
+affected_producers:
+- app-v4.2
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 41001
+description: Ramp-shaped canary rollout of price x100 on app-v4.2.

@@ -1,0 +1,37 @@
+dataset: orders
+rules:
+  - id: orders_total_identity
+    type: identity
+    description: "total ≈ price * quantity * (1 - discount_pct / 100)"
+    expression: "total - (price * quantity * (1.0 - discount_pct / 100.0))"
+    tolerance_abs: 0.05
+    tolerance_rel: 0.01
+    columns: [total, price, quantity, discount_pct]
+
+  - id: orders_discount_range
+    type: range
+    description: "0 <= discount_pct <= 100"
+    column: discount_pct
+    min: 0.0
+    max: 100.0
+
+  - id: orders_price_positive
+    type: range
+    description: "price > 0 and plausible order price"
+    column: price
+    min: 0.01
+    max: 500000.0
+
+  - id: orders_lat_range
+    type: range
+    description: "-90 <= lat <= 90"
+    column: lat
+    min: -90.0
+    max: 90.0
+
+  - id: orders_lon_range
+    type: range
+    description: "-180 <= lon <= 180"
+    column: lon
+    min: -180.0
+    max: 180.0

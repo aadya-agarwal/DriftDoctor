@@ -1,0 +1,17 @@
+id: v2_ord_gen_seasonal
+dataset: orders
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- price
+params:
+  amplitude: 0.14
+  period_records: 1200
+  mode: multiplicative
+start_index: 5500
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 20017
+description: 'R6: genuine multiplicative demand seasonality on price.'

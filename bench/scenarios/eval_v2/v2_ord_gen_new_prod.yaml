@@ -1,0 +1,17 @@
+id: v2_ord_gen_new_prod
+dataset: orders
+kind: genuine_change
+family: new_producer_shift
+columns:
+- price
+params:
+  factor: 1.25
+start_index: 5900
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 20018
+description: 'R6: valid higher-basket shift on web channel.'
