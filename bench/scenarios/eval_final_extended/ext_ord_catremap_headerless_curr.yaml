@@ -1,0 +1,17 @@
+id: ext_ord_catremap_headerless_curr
+dataset: orders
+kind: corruption
+family: category_remap
+columns:
+- currency
+params:
+  mapping:
+    INR: IND_R
+start_index: 5500
+affected_fraction: 0.4
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: quarantine
+seed: 60022
+description: Headerless detect-only currency remap (40%).

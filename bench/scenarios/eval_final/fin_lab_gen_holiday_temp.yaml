@@ -1,0 +1,16 @@
+id: fin_lab_gen_holiday_temp
+dataset: intel_lab
+kind: genuine_change
+family: holiday_spike
+columns:
+- temperature
+params:
+  factor: 1.15
+start_index: 5550
+duration_records: 1500
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 50064
+description: 'Final unseen R6: allowlisted HVAC maintenance spike.'

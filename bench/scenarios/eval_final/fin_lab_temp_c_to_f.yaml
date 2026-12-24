@@ -1,0 +1,18 @@
+id: fin_lab_temp_c_to_f
+dataset: intel_lab
+kind: corruption
+family: affine_unit
+columns:
+- temperature
+params:
+  preset: c_to_f
+start_index: 5500
+affected_producers:
+- mote-8
+- mote-44
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50047
+description: "Final unseen: temperature \xB0C -> \xB0F on unused motes 8, 44."

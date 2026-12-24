@@ -1,0 +1,17 @@
+id: ext_ord_gen_catadd_region_intl
+dataset: orders
+kind: genuine_change
+family: genuine_category_addition
+columns:
+- region
+params:
+  new_value: intl
+  add_fraction: 0.1
+  seed: 60024
+start_index: 5600
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 60024
+description: Genuine new intl region added alongside existing regions.

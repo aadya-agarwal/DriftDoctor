@@ -1,0 +1,17 @@
+id: fin_tlc_fare_e2_v1
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5400
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50026
+description: 'Final held-out minority vendor-1: fare_amount x100.'

@@ -1,0 +1,17 @@
+id: fin_ord_swap_web
+dataset: orders
+kind: corruption
+family: lat_lon_swap
+columns:
+- lat
+- lon
+params: {}
+start_index: 6050
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50014
+description: 'Final held-out minority web: lat/lon swapped.'

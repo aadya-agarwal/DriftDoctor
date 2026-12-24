@@ -1,0 +1,18 @@
+id: ext_lab_linscale_temp_m28
+dataset: intel_lab
+kind: corruption
+family: linear_scale
+columns:
+- temperature
+params:
+  slope: 1.35
+  intercept: 7.0
+start_index: 5500
+affected_producers:
+- mote-28
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 60004
+description: Sensor calibration drift (1.35x + 7) on unused mote-28.

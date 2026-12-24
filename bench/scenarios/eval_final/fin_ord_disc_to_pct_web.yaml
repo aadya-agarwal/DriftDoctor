@@ -1,0 +1,17 @@
+id: fin_ord_disc_to_pct_web
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_percent
+start_index: 6250
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50011
+description: 'Final held-out minority web: discount_pct to_percent.'

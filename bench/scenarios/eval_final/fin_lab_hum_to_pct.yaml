@@ -1,0 +1,18 @@
+id: fin_lab_hum_to_pct
+dataset: intel_lab
+kind: corruption
+family: fraction_percent
+columns:
+- humidity
+params:
+  direction: to_percent
+start_index: 5700
+affected_producers:
+- mote-33
+- mote-37
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50056
+description: 'Final unseen: humidity x100 on unused motes 33, 37.'

@@ -1,0 +1,17 @@
+id: ext_ord_sentinel_headerless_m1
+dataset: orders
+kind: corruption
+family: sentinel_injection
+columns:
+- price
+params:
+  sentinel_value: -1.0
+  injection_fraction: 0.25
+  seed: 60016
+start_index: 5500
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: quarantine
+seed: 60016
+description: Headerless sentinel -1 injection on orders.price.

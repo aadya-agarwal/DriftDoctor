@@ -1,0 +1,18 @@
+id: ext_lab_round_temp_int_m15
+dataset: intel_lab
+kind: corruption
+family: truncation_rounding
+columns:
+- temperature
+params:
+  decimals: 0
+  mode: round
+start_index: 5500
+affected_producers:
+- mote-15
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 60028
+description: Detect-only integer rounding on unused mote-15 temperature.

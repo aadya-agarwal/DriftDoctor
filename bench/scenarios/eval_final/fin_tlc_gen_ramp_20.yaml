@@ -1,0 +1,15 @@
+id: fin_tlc_gen_ramp_20
+dataset: nyc_tlc
+kind: genuine_change
+family: gradual_ramp
+columns:
+- fare_amount
+params:
+  max_delta_pct: 0.2
+start_index: 5400
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 50043
+description: 'Final held-out R6: genuine +20% gradual fare ramp.'

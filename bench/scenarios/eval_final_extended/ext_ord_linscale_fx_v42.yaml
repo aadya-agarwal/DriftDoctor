@@ -1,0 +1,18 @@
+id: ext_ord_linscale_fx_v42
+dataset: orders
+kind: corruption
+family: linear_scale
+columns:
+- price
+params:
+  slope: 1.18
+  intercept: 25.0
+start_index: 5300
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 60001
+description: Arbitrary linear scale bug (1.18x + 25) on orders.price.

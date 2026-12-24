@@ -1,0 +1,16 @@
+id: ext_ord_signflip_price_v42
+dataset: orders
+kind: corruption
+family: sign_flip
+columns:
+- price
+params: {}
+start_index: 5300
+affected_producers:
+- app-v4.2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 60007
+description: Sign flip bug making all app-v4.2 prices negative.

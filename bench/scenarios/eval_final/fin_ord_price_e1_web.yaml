@@ -1,0 +1,17 @@
+id: fin_ord_price_e1_web
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 1
+start_index: 6000
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50004
+description: 'Final held-out minority web: price x10.'

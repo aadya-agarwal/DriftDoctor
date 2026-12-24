@@ -1,0 +1,21 @@
+id: ext_ord_catremap_region_web
+dataset: orders
+kind: corruption
+family: category_remap
+columns:
+- region
+params:
+  mapping:
+    north: N
+    south: S
+    east: E
+    west: W
+start_index: 5400
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 60020
+description: Detect-only region label abbreviation remap on web.

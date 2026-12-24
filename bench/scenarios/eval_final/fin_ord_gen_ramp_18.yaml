@@ -1,0 +1,15 @@
+id: fin_ord_gen_ramp_18
+dataset: orders
+kind: genuine_change
+family: gradual_ramp
+columns:
+- price
+params:
+  max_delta_pct: 0.18
+start_index: 5300
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 50020
+description: 'Final held-out R6: genuine +18% gradual price ramp.'

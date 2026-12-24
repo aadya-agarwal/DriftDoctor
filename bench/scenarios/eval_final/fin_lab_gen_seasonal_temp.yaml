@@ -1,0 +1,17 @@
+id: fin_lab_gen_seasonal_temp
+dataset: intel_lab
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- temperature
+params:
+  amplitude: 1.6
+  period_records: 2400
+  mode: additive
+start_index: 5500
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 50061
+description: 'Final unseen R6: genuine diurnal temperature cycle.'

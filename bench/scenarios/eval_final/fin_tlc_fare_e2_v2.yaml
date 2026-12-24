@@ -1,0 +1,17 @@
+id: fin_tlc_fare_e2_v2
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5200
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50025
+description: 'Final held-out: fare_amount x100 on vendor-2.'

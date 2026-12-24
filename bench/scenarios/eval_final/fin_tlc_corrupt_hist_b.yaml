@@ -1,0 +1,20 @@
+id: fin_tlc_corrupt_hist_b
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5800
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50040
+description: 'Final held-out R2 minority vendor-1: corrupted history [1600, 2600).'
+corrupted_history_window:
+- 1600
+- 2600

@@ -1,0 +1,15 @@
+id: ext_tlc_gen_fare_rounding_policy
+dataset: nyc_tlc
+kind: genuine_change
+family: genuine_rounding_policy
+columns:
+- fare_amount
+params:
+  decimals: 1
+start_index: 5500
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 60030
+description: Genuine allowlisted 10-cent fare rounding policy.

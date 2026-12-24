@@ -1,0 +1,18 @@
+id: wx_temp_trunc_int_nyc
+dataset: open_meteo
+kind: corruption
+family: truncation_rounding
+columns:
+- temperature_2m
+params:
+  decimals: 0
+  mode: truncate
+start_index: 7500
+affected_producers:
+- city-nyc
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 70005
+description: 'Weather: detect-only integer truncation on city-nyc temperature_2m.'

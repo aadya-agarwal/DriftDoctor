@@ -1,0 +1,15 @@
+id: fin_ord_gen_allowlisted_14
+dataset: orders
+kind: genuine_change
+family: allowlisted_step
+columns:
+- price
+params:
+  factor: 1.14
+start_index: 5500
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 50021
+description: 'Final held-out R6: allowlisted +14% repricing.'

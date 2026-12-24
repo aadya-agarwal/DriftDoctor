@@ -1,0 +1,17 @@
+id: wx_temp_c_to_k_london
+dataset: open_meteo
+kind: corruption
+family: affine_unit
+columns:
+- temperature_2m
+params:
+  preset: c_to_k
+start_index: 6500
+affected_producers:
+- city-london
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 70002
+description: "Weather: temperature \xB0C->K on city-london."

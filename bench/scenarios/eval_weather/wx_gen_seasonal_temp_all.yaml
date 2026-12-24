@@ -1,0 +1,17 @@
+id: wx_gen_seasonal_temp_all
+dataset: open_meteo
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- temperature_2m
+params:
+  amplitude: 3.0
+  period_records: 4000
+  mode: additive
+start_index: 6000
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 70008
+description: 'Weather genuine: natural additive seasonal temperature wave.'

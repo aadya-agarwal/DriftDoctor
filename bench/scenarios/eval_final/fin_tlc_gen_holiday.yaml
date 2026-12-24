@@ -1,0 +1,16 @@
+id: fin_tlc_gen_holiday
+dataset: nyc_tlc
+kind: genuine_change
+family: holiday_spike
+columns:
+- fare_amount
+params:
+  factor: 1.28
+start_index: 5450
+duration_records: 1200
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 50045
+description: 'Final held-out R6: allowlisted holiday surge.'

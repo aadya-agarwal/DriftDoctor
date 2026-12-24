@@ -1,0 +1,16 @@
+id: fin_lab_headerless_volt_e3
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- voltage
+params:
+  exponent: 3
+start_index: 5550
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 50059
+description: Final unseen headerless 30% voltage x1000 mixture.

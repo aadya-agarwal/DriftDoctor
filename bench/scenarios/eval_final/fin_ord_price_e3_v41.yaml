@@ -1,0 +1,17 @@
+id: fin_ord_price_e3_v41
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 3
+start_index: 5800
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50002
+description: 'Final held-out: price x1000 on app-v4.1.'

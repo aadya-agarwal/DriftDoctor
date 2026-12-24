@@ -1,0 +1,18 @@
+id: wx_wind_linscale_london
+dataset: open_meteo
+kind: corruption
+family: linear_scale
+columns:
+- wind_speed_10m
+params:
+  slope: 0.621371
+  intercept: 0.0
+start_index: 8500
+affected_producers:
+- city-london
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 70007
+description: 'Weather: km/h -> mph (0.621371x) arbitrary linear_scale on city-london.'

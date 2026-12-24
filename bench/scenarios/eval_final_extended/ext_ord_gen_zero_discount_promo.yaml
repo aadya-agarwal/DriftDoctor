@@ -1,0 +1,16 @@
+id: ext_ord_gen_zero_discount_promo
+dataset: orders
+kind: genuine_change
+family: genuine_zero_spike
+columns:
+- discount_pct
+params:
+  zero_fraction: 0.4
+  seed: 60017
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 60017
+description: Genuine end-of-promo period increasing 0% discounts.

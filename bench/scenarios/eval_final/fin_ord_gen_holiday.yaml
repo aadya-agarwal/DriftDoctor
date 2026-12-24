@@ -1,0 +1,16 @@
+id: fin_ord_gen_holiday
+dataset: orders
+kind: genuine_change
+family: holiday_spike
+columns:
+- price
+params:
+  factor: 1.32
+start_index: 5600
+duration_records: 1000
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 50023
+description: 'Final held-out R6: allowlisted holiday surge.'

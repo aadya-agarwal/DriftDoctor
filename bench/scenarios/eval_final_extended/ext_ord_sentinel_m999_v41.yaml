@@ -1,0 +1,19 @@
+id: ext_ord_sentinel_m999_v41
+dataset: orders
+kind: corruption
+family: sentinel_injection
+columns:
+- price
+params:
+  sentinel_value: -999.0
+  injection_fraction: 0.35
+  seed: 60013
+start_index: 5300
+affected_producers:
+- app-v4.1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 60013
+description: Sentinel -999 injection (35%) on orders.price.

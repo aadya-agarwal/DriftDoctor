@@ -1,0 +1,16 @@
+id: fin_lab_headerless_hum_frac
+dataset: intel_lab
+kind: corruption
+family: fraction_percent
+columns:
+- humidity
+params:
+  direction: to_fraction
+start_index: 5650
+affected_fraction: 0.25
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 50060
+description: Final unseen headerless 25% humidity fraction mixture.

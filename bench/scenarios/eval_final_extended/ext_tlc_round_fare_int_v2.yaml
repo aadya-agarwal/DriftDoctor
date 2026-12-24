@@ -1,0 +1,18 @@
+id: ext_tlc_round_fare_int_v2
+dataset: nyc_tlc
+kind: corruption
+family: truncation_rounding
+columns:
+- fare_amount
+params:
+  decimals: 0
+  mode: round
+start_index: 5400
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 60026
+description: Detect-only integer rounding bug on nyc_tlc.fare_amount.

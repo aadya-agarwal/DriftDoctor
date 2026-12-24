@@ -1,0 +1,18 @@
+id: fin_lab_hum_to_frac_b
+dataset: intel_lab
+kind: corruption
+family: fraction_percent
+columns:
+- humidity
+params:
+  direction: to_fraction
+start_index: 5800
+affected_producers:
+- mote-12
+- mote-35
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50057
+description: 'Final unseen: humidity % -> fraction on unused motes 12, 35.'

@@ -1,0 +1,17 @@
+id: fin_tlc_tz_ist_v2
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: 19800
+start_index: 5300
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50033
+description: 'Final held-out TZ: +05:30 IST on vendor-2.'

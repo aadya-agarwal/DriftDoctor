@@ -1,0 +1,16 @@
+id: wx_headerless_pressure_x100
+dataset: open_meteo
+kind: corruption
+family: scale_pow10
+columns:
+- surface_pressure
+params:
+  exponent: 2
+start_index: 9000
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 70006
+description: 'Weather: headerless 30% surface_pressure x100 mixture.'

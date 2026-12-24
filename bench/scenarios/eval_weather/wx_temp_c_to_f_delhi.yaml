@@ -1,0 +1,17 @@
+id: wx_temp_c_to_f_delhi
+dataset: open_meteo
+kind: corruption
+family: affine_unit
+columns:
+- temperature_2m
+params:
+  preset: c_to_f
+start_index: 6000
+affected_producers:
+- city-delhi
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 70001
+description: "Weather: temperature \xB0C->\xB0F on city-delhi."

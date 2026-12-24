@@ -1,0 +1,18 @@
+id: fin_lab_light_e3
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- light
+params:
+  exponent: 3
+start_index: 5850
+affected_producers:
+- mote-27
+- mote-6
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50054
+description: 'Final unseen: light x1000 on unused motes 27, 6.'

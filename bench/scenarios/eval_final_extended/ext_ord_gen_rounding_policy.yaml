@@ -1,0 +1,15 @@
+id: ext_ord_gen_rounding_policy
+dataset: orders
+kind: genuine_change
+family: genuine_rounding_policy
+columns:
+- price
+params:
+  decimals: 0
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 60029
+description: Genuine allowlisted whole-rupee price rounding policy.

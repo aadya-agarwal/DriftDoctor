@@ -1,0 +1,16 @@
+id: ext_ord_gen_refunds_total
+dataset: orders
+kind: genuine_change
+family: genuine_refunds
+columns:
+- total
+params:
+  refund_fraction: 0.12
+  seed: 60011
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 60011
+description: Genuine partial refund transactions (negative totals ~12%).

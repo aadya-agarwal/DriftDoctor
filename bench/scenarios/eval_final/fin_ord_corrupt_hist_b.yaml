@@ -1,0 +1,20 @@
+id: fin_ord_corrupt_hist_b
+dataset: orders
+kind: corruption
+family: scale_pow10
+columns:
+- price
+params:
+  exponent: 2
+start_index: 6200
+affected_producers:
+- web
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50019
+description: 'Final held-out R2 minority web: corrupted history [1500, 2500).'
+corrupted_history_window:
+- 1500
+- 2500

@@ -1,0 +1,15 @@
+id: wx_gen_warming_ramp
+dataset: open_meteo
+kind: genuine_change
+family: gradual_ramp
+columns:
+- temperature_2m
+params:
+  max_delta_pct: 0.15
+start_index: 7000
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 70009
+description: 'Weather genuine: gradual seasonal warming ramp.'

@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-12-24T07:45:54.187881+00:00",
+  "note": "Frozen Open-Meteo multi-city weather eval set. Never tuned on; run in Phase 5.",
+  "n_scenarios": 10,
+  "producers": [
+    "city-nyc",
+    "city-london",
+    "city-delhi"
+  ],
+  "sha256": {
+    "wx_temp_c_to_f_delhi.yaml": "e5173d54bdfecd7477eb2c2b89f66bc28409371539b88229255d25df599d2190",
+    "wx_temp_c_to_k_london.yaml": "026445c74bf399289f2055eaf77bfc2a9e8ac64fe7cb8f413600553e319f3910",
+    "wx_pressure_x100_nyc.yaml": "a1bc44850de304101ec18cdaf2d6fbb296863bac26cc96b6566c62e113493330",
+    "wx_wind_sentinel_m999_delhi.yaml": "de9c1829d873bc90670ee9d891fcc3c4a1bb824b4e731d311fb578168c2bbe81",
+    "wx_temp_trunc_int_nyc.yaml": "ef9b6545053d57f9b013d18b6567b30935336637898f83df55032332ca6922ff",
+    "wx_headerless_pressure_x100.yaml": "628c50060e28382c1ead5292c1f3360c19a1a3647fc2d233362b869e45e6ed35",
+    "wx_wind_linscale_london.yaml": "bfecf1bdc63921ea1550bbb6a161f9838e22531b7f92f7bea8d3f6afc05e2dd7",
+    "wx_gen_seasonal_temp_all.yaml": "d54aa5e2f9f5480d606d16f9eb75f8d706e16da0e2f597daea963ad5b7b487cc",
+    "wx_gen_warming_ramp.yaml": "ed88f9a7f5ccab4fbb49fad8932ddb8c859eb5337371692c3b7a03ef0ab76619",
+    "wx_gen_calm_wind_zero.yaml": "2018caa4f01074f2ced5077a7110167e335c7ce62ac36ff79692081d24ef9341"
+  },
+  "dataset_parquet": {
+    "path": "data/open_meteo/weather_multicity_2024-01-01_2024-12-31.parquet",
+    "sha256": "2ef75fdc0d10001201a23039381c83d2d946449cab6c90516ef5e6cdc3a7d588",
+    "size_bytes": 185554,
+    "n_rows": 26352,
+    "producers": [
+      "city-nyc",
+      "city-london",
+      "city-delhi"
+    ]
+  }
+}

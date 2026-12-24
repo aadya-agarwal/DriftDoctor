@@ -1,0 +1,17 @@
+id: fin_tlc_tz_pst_v1
+dataset: nyc_tlc
+kind: corruption
+family: timezone_offset
+columns:
+- pickup_ts
+params:
+  offset_seconds: -28800
+start_index: 5850
+affected_producers:
+- vendor-1
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50036
+description: 'Final held-out TZ minority vendor-1: -08:00 PST.'

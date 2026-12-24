@@ -1,0 +1,18 @@
+id: ext_lab_trunc_volt_1dec_m49
+dataset: intel_lab
+kind: corruption
+family: truncation_rounding
+columns:
+- voltage
+params:
+  decimals: 1
+  mode: truncate
+start_index: 5500
+affected_producers:
+- mote-49
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 60027
+description: Detect-only 1-decimal truncation on unused mote-49 voltage.

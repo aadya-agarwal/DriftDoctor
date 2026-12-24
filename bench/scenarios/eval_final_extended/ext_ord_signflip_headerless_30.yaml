@@ -1,0 +1,15 @@
+id: ext_ord_signflip_headerless_30
+dataset: orders
+kind: corruption
+family: sign_flip
+columns:
+- total
+params: {}
+start_index: 5500
+affected_fraction: 0.3
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 60009
+description: Headerless 30% sign flip on orders.total.

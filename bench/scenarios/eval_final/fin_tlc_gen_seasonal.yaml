@@ -1,0 +1,17 @@
+id: fin_tlc_gen_seasonal
+dataset: nyc_tlc
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- fare_amount
+params:
+  amplitude: 0.15
+  period_records: 1500
+  mode: multiplicative
+start_index: 5350
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 50046
+description: 'Final held-out R6: diurnal fare seasonality.'

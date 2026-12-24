@@ -1,0 +1,20 @@
+id: fin_tlc_corrupt_hist_a
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- fare_amount
+params:
+  exponent: 2
+start_index: 5600
+affected_producers:
+- vendor-2
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 50039
+description: 'Final held-out R2: corrupted history [800, 1800) on fare_amount.'
+corrupted_history_window:
+- 800
+- 1800

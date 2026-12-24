@@ -1,0 +1,16 @@
+id: ext_ord_gen_linreprice_all
+dataset: orders
+kind: genuine_change
+family: genuine_linear_reprice
+columns:
+- price
+params:
+  slope: 1.15
+  intercept: 0.0
+start_index: 5400
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 60005
+description: Genuine allowlisted +15% linear repricing across all producers.
