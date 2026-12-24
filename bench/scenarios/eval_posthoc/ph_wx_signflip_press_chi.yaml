@@ -1,0 +1,16 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80059
+id: ph_wx_signflip_press_chi
+dataset: open_meteo
+kind: corruption
+family: sign_flip
+columns:
+- surface_pressure
+params: {}
+start_index: 8500
+affected_producers:
+- city-chicago
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

@@ -1,0 +1,17 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80006
+id: ph_ord_linscale_step_v42
+dataset: orders
+kind: corruption
+family: linear_scale
+columns:
+- price
+params:
+  slope: 1.85
+  intercept: 40.0
+start_index: 5300
+affected_producers:
+- app-v4.2

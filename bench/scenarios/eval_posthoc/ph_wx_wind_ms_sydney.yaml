@@ -1,0 +1,18 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80055
+id: ph_wx_wind_ms_sydney
+dataset: open_meteo
+kind: corruption
+family: linear_scale
+columns:
+- wind_speed_10m
+params:
+  slope: 0.277778
+  intercept: 0.0
+start_index: 7400
+affected_producers:
+- city-sydney
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

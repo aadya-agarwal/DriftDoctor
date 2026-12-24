@@ -1,0 +1,18 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 80027
+id: ph_tlc_sentinel_9999_v1
+dataset: nyc_tlc
+kind: corruption
+family: sentinel_injection
+columns:
+- fare_amount
+params:
+  sentinel_value: 9999.0
+  injection_fraction: 0.3
+  seed: 80027
+start_index: 5450
+affected_producers:
+- vendor-1

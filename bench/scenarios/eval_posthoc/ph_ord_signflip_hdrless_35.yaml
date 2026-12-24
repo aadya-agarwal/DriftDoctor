@@ -1,0 +1,14 @@
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 80009
+id: ph_ord_signflip_hdrless_35
+dataset: orders
+kind: corruption
+family: sign_flip
+columns:
+- price
+params: {}
+start_index: 5500
+affected_fraction: 0.35

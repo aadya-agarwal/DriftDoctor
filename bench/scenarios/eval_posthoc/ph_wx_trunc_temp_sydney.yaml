@@ -1,0 +1,18 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 80058
+id: ph_wx_trunc_temp_sydney
+dataset: open_meteo
+kind: corruption
+family: truncation_rounding
+columns:
+- temperature_2m
+params:
+  decimals: 0
+  mode: truncate
+start_index: 8200
+affected_producers:
+- city-sydney
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

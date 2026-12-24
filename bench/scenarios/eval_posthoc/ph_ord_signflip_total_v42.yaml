@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80008
+id: ph_ord_signflip_total_v42
+dataset: orders
+kind: corruption
+family: sign_flip
+columns:
+- total
+params: {}
+start_index: 5400
+affected_producers:
+- app-v4.2

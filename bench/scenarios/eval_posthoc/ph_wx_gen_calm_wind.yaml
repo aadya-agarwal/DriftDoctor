@@ -1,0 +1,16 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 80063
+id: ph_wx_gen_calm_wind
+dataset: open_meteo
+kind: genuine_change
+family: genuine_zero_spike
+columns:
+- wind_speed_10m
+params:
+  zero_fraction: 0.25
+  seed: 80063
+start_index: 8000
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

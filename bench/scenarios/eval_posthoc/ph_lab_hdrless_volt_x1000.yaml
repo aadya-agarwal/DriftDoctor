@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 80040
+id: ph_lab_hdrless_volt_x1000
+dataset: intel_lab
+kind: corruption
+family: scale_pow10
+columns:
+- voltage
+params:
+  exponent: 3
+start_index: 5600
+affected_fraction: 0.3

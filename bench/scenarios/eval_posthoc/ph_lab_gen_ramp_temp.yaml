@@ -1,0 +1,14 @@
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 80049
+id: ph_lab_gen_ramp_temp
+dataset: intel_lab
+kind: genuine_change
+family: gradual_ramp
+columns:
+- temperature
+params:
+  max_delta_pct: 0.12
+start_index: 5700

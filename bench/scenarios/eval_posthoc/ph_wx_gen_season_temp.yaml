@@ -1,0 +1,17 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 80061
+id: ph_wx_gen_season_temp
+dataset: open_meteo
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- temperature_2m
+params:
+  amplitude: 3.5
+  period_records: 4380
+  mode: additive
+start_index: 6000
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

@@ -1,0 +1,16 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80020
+id: ph_tlc_tip_em2_v1
+dataset: nyc_tlc
+kind: corruption
+family: scale_pow10
+columns:
+- tip_amount
+params:
+  exponent: -2
+start_index: 5450
+affected_producers:
+- vendor-1

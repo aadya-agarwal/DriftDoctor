@@ -1,0 +1,16 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80003
+id: ph_ord_disc_to_frac_v41
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_fraction
+start_index: 5550
+affected_producers:
+- app-v4.1

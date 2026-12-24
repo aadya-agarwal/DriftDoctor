@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 80046
+id: ph_lab_hdrless_temp_c2k
+dataset: intel_lab
+kind: corruption
+family: affine_unit
+columns:
+- temperature
+params:
+  preset: c_to_k
+start_index: 5700
+affected_fraction: 0.35

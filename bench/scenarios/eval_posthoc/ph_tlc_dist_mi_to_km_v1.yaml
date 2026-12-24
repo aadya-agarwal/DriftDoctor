@@ -1,0 +1,17 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80025
+id: ph_tlc_dist_mi_to_km_v1
+dataset: nyc_tlc
+kind: corruption
+family: linear_scale
+columns:
+- trip_distance
+params:
+  slope: 1.609344
+  intercept: 0.0
+start_index: 5400
+affected_producers:
+- vendor-1

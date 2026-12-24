@@ -1,0 +1,17 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80051
+id: ph_wx_temp_c2f_tokyo
+dataset: open_meteo
+kind: corruption
+family: affine_unit
+columns:
+- temperature_2m
+params:
+  preset: c_to_f
+start_index: 6000
+affected_producers:
+- city-tokyo
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

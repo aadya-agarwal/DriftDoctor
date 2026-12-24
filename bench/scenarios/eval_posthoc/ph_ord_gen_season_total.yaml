@@ -1,0 +1,16 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 80015
+id: ph_ord_gen_season_total
+dataset: orders
+kind: genuine_change
+family: seasonal_cycle
+columns:
+- total
+params:
+  amplitude: 0.18
+  period_records: 2000
+  mode: multiplicative
+start_index: 5400

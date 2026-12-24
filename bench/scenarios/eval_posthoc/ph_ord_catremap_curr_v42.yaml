@@ -1,0 +1,18 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 80011
+id: ph_ord_catremap_curr_v42
+dataset: orders
+kind: corruption
+family: category_remap
+columns:
+- currency
+params:
+  mapping:
+    INR: RS
+    USD: US$
+start_index: 5400
+affected_producers:
+- app-v4.2

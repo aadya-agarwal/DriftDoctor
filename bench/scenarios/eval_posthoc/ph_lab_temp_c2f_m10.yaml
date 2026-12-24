@@ -1,0 +1,17 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80035
+id: ph_lab_temp_c2f_m10
+dataset: intel_lab
+kind: corruption
+family: affine_unit
+columns:
+- temperature
+params:
+  preset: c_to_f
+start_index: 5600
+affected_producers:
+- mote-10
+- mote-20

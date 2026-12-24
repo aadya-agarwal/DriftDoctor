@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80066
+id: ph_adv_ord_total_fx_usd_inr_all
+dataset: orders
+kind: corruption
+family: linear_scale
+columns:
+- total
+params:
+  slope: 83.2
+  intercept: 0.0
+start_index: 5500

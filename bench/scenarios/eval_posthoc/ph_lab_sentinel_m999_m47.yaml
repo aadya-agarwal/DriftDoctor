@@ -1,0 +1,18 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 80044
+id: ph_lab_sentinel_m999_m47
+dataset: intel_lab
+kind: corruption
+family: sentinel_injection
+columns:
+- temperature
+params:
+  sentinel_value: -999.0
+  injection_fraction: 0.4
+  seed: 80044
+start_index: 5600
+affected_producers:
+- mote-47

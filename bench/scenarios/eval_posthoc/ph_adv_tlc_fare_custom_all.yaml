@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: heal
+seed: 80067
+id: ph_adv_tlc_fare_custom_all
+dataset: nyc_tlc
+kind: corruption
+family: linear_scale
+columns:
+- fare_amount
+params:
+  slope: 1.73
+  intercept: 4.2
+start_index: 5450

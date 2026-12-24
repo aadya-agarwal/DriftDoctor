@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: true
+allowlisted: false
+expected_action: heal
+seed: 80004
+id: ph_ord_disc_to_pct_hdrless
+dataset: orders
+kind: corruption
+family: fraction_percent
+columns:
+- discount_pct
+params:
+  direction: to_percent
+start_index: 5600
+affected_fraction: 0.3

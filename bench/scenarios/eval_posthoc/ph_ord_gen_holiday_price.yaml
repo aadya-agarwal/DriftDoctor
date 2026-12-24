@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 80018
+id: ph_ord_gen_holiday_price
+dataset: orders
+kind: genuine_change
+family: holiday_spike
+columns:
+- price
+params:
+  factor: 1.28
+start_index: 5500
+duration_records: 1000

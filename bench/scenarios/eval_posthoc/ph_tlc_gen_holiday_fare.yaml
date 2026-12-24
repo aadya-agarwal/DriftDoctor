@@ -1,0 +1,15 @@
+shape: step
+strip_producer_header: false
+allowlisted: true
+expected_action: accept
+seed: 80033
+id: ph_tlc_gen_holiday_fare
+dataset: nyc_tlc
+kind: genuine_change
+family: holiday_spike
+columns:
+- fare_amount
+params:
+  factor: 1.32
+start_index: 5500
+duration_records: 1000

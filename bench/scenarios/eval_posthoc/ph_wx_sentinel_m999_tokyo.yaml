@@ -1,0 +1,19 @@
+shape: step
+strip_producer_header: false
+allowlisted: false
+expected_action: quarantine
+seed: 80057
+id: ph_wx_sentinel_m999_tokyo
+dataset: open_meteo
+kind: corruption
+family: sentinel_injection
+columns:
+- wind_speed_10m
+params:
+  sentinel_value: -999.0
+  injection_fraction: 0.35
+  seed: 80057
+start_index: 8000
+affected_producers:
+- city-tokyo
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet

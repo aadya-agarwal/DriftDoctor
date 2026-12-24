@@ -1,0 +1,15 @@
+shape: ramp
+strip_producer_header: false
+allowlisted: false
+expected_action: accept
+seed: 80062
+id: ph_wx_gen_warming_ramp
+dataset: open_meteo
+kind: genuine_change
+family: gradual_ramp
+columns:
+- temperature_2m
+params:
+  max_delta_pct: 0.15
+start_index: 7000
+weather_parquet: data\open_meteo\weather_multicity_2023-01-01_2023-12-31.parquet
