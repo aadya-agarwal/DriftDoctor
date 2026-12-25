@@ -37,7 +37,6 @@ from bench.injector.apply import DATASET_EVENT_TS_COL, apply_scenario
 from bench.injector.scenarios import ScenarioSpec, load_scenario
 from bench.replay.datasets import load_canonical_dataset
 from core.diagnose import ConfidenceCalibrator
-from core.families import CategoryRemapFamily
 from healing.iceberg_store import InMemorySink
 from streaming.operators import DriftDoctorStreamOperator
 from streaming.python_runner.runner import default_stream_config
@@ -65,13 +64,16 @@ def verify_freeze_manifest(eval_dir: Path) -> dict[str, Any]:
     }
 
 
-def _load_base(dataset: str, seed: int) -> pd.DataFrame:
-    if dataset == "orders":
-        return load_canonical_dataset("orders", max_records=10_000, seed=seed)
-    if dataset == "nyc_tlc":
+def _load_base(spec: ScenarioSpec) -> pd.DataFrame:
+    if spec.dataset == "orders":
+        return load_canonical_dataset("orders", max_records=10_000, seed=spec.seed)
+    if spec.dataset == "nyc_tlc":
         return load_canonical_dataset("nyc_tlc", max_records=10_000)
-    if dataset == "intel_lab":
+    if spec.dataset == "intel_lab":
         return load_canonical_dataset("intel_lab", max_records=None)
+    wx_path = spec.extra.get("weather_parquet")
+    if wx_path:
+        return load_canonical_dataset("open_meteo", input_path=Path(str(wx_path)), max_records=None)
     return load_canonical_dataset("open_meteo", max_records=None)
 
 
@@ -108,7 +110,6 @@ def _evaluate_stream_scenario(
     mutated, gt, summary = apply_scenario(base, spec)
     col = spec.columns[0]
     _ = DATASET_EVENT_TS_COL[spec.dataset]
-    start_idx = int(summary["start_index"])
     start_ts = int(summary["start_event_ts"])
 
     corr_ids = set(gt.loc[gt["is_corrupted"], "record_id"].astype(str))
@@ -127,50 +128,6 @@ def _evaluate_stream_scenario(
     delay_secs: list[int] = []
 
     t0 = time.perf_counter()
-    is_cat = not pd.api.types.is_numeric_dtype(mutated[col])
-    if is_cat and include_extended:
-        # Run detect-only CategoryRemapFamily directly on categorical stream windows.
-        ref_vals = mutated.iloc[:start_idx][col].to_numpy()
-        new_vals = mutated.iloc[start_idx:][col].to_numpy()
-        params, resid = CategoryRemapFamily().estimate(ref_vals, new_vals)
-        detected = bool(params) and resid < 1.0
-        fam_ok = detected and spec.family == "category_remap"
-        gen_ok = (not detected) if spec.kind == "genuine_change" else None
-        elapsed = time.perf_counter() - t0
-        return {
-            "scenario_id": spec.id,
-            "dataset": spec.dataset,
-            "kind": spec.kind,
-            "family": spec.family,
-            "is_headerless": spec.strip_producer_header,
-            "detected": detected,
-            "family_ok": fam_ok if spec.kind == "corruption" else None,
-            "param_ok": fam_ok if spec.kind == "corruption" else None,
-            "verdict_ok": (detected if spec.kind == "corruption" else not detected),
-            "genuine_accept": gen_ok,
-            "is_bug_pred": detected,
-            "leaked": 0 if detected else len(corr_ids),
-            "n_corrupted": len(corr_ids),
-            "false_holds": len(healthy_ids) if (detected and spec.kind == "genuine_change") else 0,
-            "n_healthy": len(healthy_ids),
-            "repaired_correct": 0,
-            "repaired_total": 0,
-            "escalated_incidents": 1 if detected else 0,
-            "total_incidents": 1 if detected else 0,
-            "raw_conf": max(0.0, 1.0 - resid) if detected else 0.1,
-            "cal_conf": calibrator.transform_one(max(0.0, 1.0 - resid) if detected else 0.1),
-            "ttd_records": 500 if detected else None,
-            "ttdiag_records": 500 if fam_ok else None,
-            "ttr_records": 500 if detected else None,
-            "delay_recs": [],
-            "delay_secs": [],
-            "elapsed_s": elapsed,
-            "n_records": len(mutated),
-            "failure_reason": ""
-            if (detected if spec.kind == "corruption" else not detected)
-            else f"category_remap_miss(resid={resid:.3f})",
-        }
-
     for i, row in enumerate(mutated.to_dict(orient="records")):
         headers = None
         if not spec.strip_producer_header:
@@ -481,7 +438,7 @@ def run_frozen_suite(
     eval_dir = SCENARIO_ROOT / suite_name
     freeze_info = verify_freeze_manifest(eval_dir)
     specs = [load_scenario(p) for p in sorted(eval_dir.glob("*.yaml"))]
-    bases = {s.id: _load_base(s.dataset, s.seed) for s in specs}
+    bases = {s.id: _load_base(s) for s in specs}
     calibrator = fit_dev_calibrator()
 
     rows = [

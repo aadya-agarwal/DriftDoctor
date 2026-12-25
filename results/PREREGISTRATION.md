@@ -64,3 +64,23 @@ Chosen values stored in `results/baseline_tuning_dev.json` (objective: `recall -
   - `eval_weather/`: `10/10` YAML SHA-256 checksums matched + Open-Meteo parquet SHA-256 `2ef75fdc0d10001201a23039381c83d2d946449cab6c90516ef5e6cdc3a7d588` matched
   - `eval_final/`: `64` YAML scenarios (frozen at `b42a5df`)
 - **Zero code changes** were made after `c51bad2e480cafbfacff0498b4a13a4c86634cce`. All reported findings—including the `linear_scale` false-hold regressions under the all-11 config—reflect the exact frozen code.
+
+## 8. v1.1 Post-Hoc Changes (Phase 5.1 — Reported Next To, Never Replacing, `c51bad2`)
+
+Frozen test set for v1.1: `bench/scenarios/eval_posthoc/` (`70` scenarios, `20` genuine natural changes, `6` adversarial scenarios, unseen 2023 weather parquet SHA-256 `edc6b985a6d26299d994f7b4b8194b8cfb607ea990ad87def9fdbbf0b145cf16`). Every change below was motivated strictly by dev sets and the already-reported burned sets (`eval_v2`, `eval_final`, `eval_final_extended`, `eval_weather`):
+
+| Change / Rule / Threshold | Value / Rule | Motivating Burned Scenario(s) |
+| --- | --- | --- |
+| `linear_scale` known conversion presets | `KNOWN_CONVERSION_SLOPES` (`mi↔km`, `kmh↔ms`, `kg↔lb`, `in↔cm`, `gal↔l`), snap when `|intercept|/scale < 0.08` and rel error `<= 0.04` | `wx_wind_linscale_london` |
+| `linear_scale_min_rel_shift` | `0.08 → 0.22` | `fin_lab_gen_seasonal_temp`, `fin_lab_gen_ramp_hum`, `wx_gen_seasonal_temp_all`, `wx_gen_warming_ramp` |
+| `linear_scale_max_residual` | `0.20 → 0.10`, plus quantile `R² >= 0.94` | `fin_lab_gen_seasonal_temp`, `ext_lab_signflip_temp_m32`, `ext_lab_trunc_volt_1dec_m49` |
+| `linear_scale` median-shift & cancelling-intercept guard | Require `|Δmed|/scale >= 0.25`; reject opposite-sign intercept when `|intercept| > 0.45 * |slope * ref_med|` | `fin_lab_gen_seasonal_temp` (warming room fits like `slope=7.6, intercept=-115`) |
+| `linear_scale_min_sharpness` | `0.65` (un-snapped) / `0.55` (snapped preset) | `fin_tlc_gen_ramp_20`, `fin_tlc_gen_ramp_32`, `fin_lab_gen_ramp_hum`, `wx_gen_warming_ramp` |
+| `linear_scale` temperature/humidity spread-relative guard | Reject un-snapped `|slope - 1| < 0.30`; on temperature, reject `|Δmed| < max(4.0 * max(mad, 0.5), 0.50 * max(|ref_med|, 1.0))` *(no absolute °C constant)* | `fin_lab_gen_seasonal_temp`, `wx_gen_seasonal_temp_all`, `wx_gen_warming_ramp` |
+| `linear_scale` peer-cohort synchrony check | Suppress non-massive, non-preset `temperature`/`humidity` alerts when peers shift in the same direction within `0.35` | `wx_gen_seasonal_temp_all`, `wx_gen_warming_ramp`, `fin_lab_gen_seasonal_temp` |
+| `sentinel_injection` extreme-outlier & saturation check | Non-canonical sentinels require `>= 10×` baseline magnitude; exclude values hit repeatedly at warm-up `ref_min`/`ref_max` or non-integer ADC ceiling saturation *(no hard-coded lux value)*; exclude `ILLUMINANCE` from non-canonical sentinels | `fin_lab_gen_seasonal_temp` (normal `2.47467V` ADC quantization, daytime `humidity`, ceiling lux) |
+| `sentinel_zero_in_range_min_jump` | `0.45` when `0.0` is inside baseline `[ref_min, ref_max]` | `wx_gen_calm_wind_zero` |
+| `truncation_rounding` `d=2` unanimity | `0.85 → 0.96` for `decimals=2` (`0.85` kept for `d=0, 1`) | `fin_lab_gen_seasonal_temp` (normal 2-decimal voltage windows) |
+| Headerless `sign_flip` negative-mask detector | Detect `SignFlipFamily` directly on `GLOBAL_PRODUCER_KEY` when `|-x| == |x|` hides flip from `log10(|x|)` GMM | `ext_ord_signflip_headerless_30` |
+| Default all-column monitoring + categorical allowlist | Monitor all numeric & categorical domain columns (`total`, `total_amount`, `tolls_amount`, `trip_distance`, `currency`, `region`, `payment_type`) unless excluded; respect `allowlisted_events` on categorical checks | `fin_ord_total_e2_v42`, `ext_tlc_catremap_payment_v1`, `ext_ord_catremap_region_web`, `ext_ord_gen_catadd_currency_sgd` |
+| Calibration transfer finding | Documented in `results/phase51_calibration_analysis.md`: 5-bin isotonic improves ECE across datasets (`0.186 → 0.084`), while base-rate shift (`dev/` `0.453` vs `intel_lab` `0.229` / `open_meteo` `0.200`) remains a known limitation | Phase 5 `eval_final` / `eval_final_extended` / `eval_weather` calibration ECE |

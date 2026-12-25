@@ -63,11 +63,27 @@ def default_stream_config(
     window_max_seconds: int = 600,
     min_records_on_time_close: int = 40,
     warmup_windows: int = 2,
+    exclude_columns: set[str] | None = None,
 ) -> StreamConfig:
+    """Monitor ALL numeric and categorical domain columns by default unless explicitly excluded."""
+    excl = set(exclude_columns or set()) | {
+        "record_id",
+        "app_version",
+        "service",
+        "device_id",
+        "moteid",
+    }
     if dataset == "orders":
+        cols = [
+            c
+            for c in ("price", "total", "discount_pct", "lat", "lon", "currency", "region")
+            if c not in excl
+        ]
         return StreamConfig(
             dataset="orders",
-            monitored_columns=["price", "discount_pct", "lat"],
+            monitored_columns=cols,
+            categorical_columns={"currency", "region"},
+            excluded_columns=excl,
             event_ts_col="event_ts",
             producer_col="app_version",
             window_records=window_records,
@@ -77,9 +93,24 @@ def default_stream_config(
             paired_columns={"lat": "lon", "lon": "lat"},
         )
     if dataset == "nyc_tlc":
+        cols = [
+            c
+            for c in (
+                "fare_amount",
+                "tip_amount",
+                "tolls_amount",
+                "total_amount",
+                "trip_distance",
+                "pickup_ts",
+                "payment_type",
+            )
+            if c not in excl
+        ]
         return StreamConfig(
             dataset="nyc_tlc",
-            monitored_columns=["fare_amount", "tip_amount", "pickup_ts"],
+            monitored_columns=cols,
+            categorical_columns={"payment_type"},
+            excluded_columns=excl,
             event_ts_col="pickup_ts",
             producer_col="device_id",
             window_records=window_records,
@@ -89,9 +120,11 @@ def default_stream_config(
             duration_pairs={"pickup_ts": ("pickup_ts", "dropoff_ts")},
         )
     if dataset == "intel_lab":
+        cols = [c for c in ("temperature", "humidity", "light", "voltage") if c not in excl]
         return StreamConfig(
             dataset="intel_lab",
-            monitored_columns=["temperature", "humidity", "light", "voltage"],
+            monitored_columns=cols,
+            excluded_columns=excl,
             event_ts_col="event_ts",
             producer_col="device_id",
             window_records=window_records,
@@ -100,9 +133,13 @@ def default_stream_config(
             warmup_windows=warmup_windows,
         )
     if dataset == "open_meteo":
+        cols = [
+            c for c in ("temperature_2m", "wind_speed_10m", "surface_pressure") if c not in excl
+        ]
         return StreamConfig(
             dataset="open_meteo",
-            monitored_columns=["temperature_2m", "wind_speed_10m", "surface_pressure"],
+            monitored_columns=cols,
+            excluded_columns=excl,
             event_ts_col="event_ts",
             producer_col="device_id",
             window_records=window_records,

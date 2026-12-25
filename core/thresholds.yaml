@@ -66,13 +66,15 @@ verdict:
 families:
   scale_pow10_max_log10_residual: 0.18 # Max |raw_k - round(raw_k)| to accept power-of-10 exponent (dev/ 64).
   affine_unit_max_preset_residual: 0.25 # Max relative median quantile error to snap affine preset (dev_phase4/).
-  linear_scale_min_rel_shift: 0.08   # Min |slope-1| + |intercept|/scale to propose arbitrary linear_scale (dev_phase4b/).
-  linear_scale_max_residual: 0.20    # Max relative quantile error for arbitrary linear_scale fit (dev_phase4b/).
+  linear_scale_min_rel_shift: 0.22   # Min |slope-1| + |intercept|/scale to propose arbitrary linear_scale (Phase 5.1).
+  linear_scale_max_residual: 0.10    # Max relative quantile error for sharp linear_scale fit (Phase 5.1).
+  linear_scale_min_sharpness: 0.65   # Min step sharpness rejecting gradual ramps/seasonal drift for linear_scale (Phase 5.1).
   sign_flip_max_ref_neg_frac: 0.03   # Skip sign_flip when >=3% negative values were already normal (dev_phase4b/).
   sign_flip_min_new_neg_frac: 0.25   # Require >=25% negative values to diagnose sign_flip vs small refunds (dev_phase4b/).
   sign_flip_max_mag_residual: 0.35   # Max relative median mismatch between |-new_neg| and ref_pos (dev_phase4b/).
   sentinel_min_freq_jump: 0.15       # Min spike jump in repeated sentinel fraction to trigger alert (dev_phase4b/).
   sentinel_zero_already_normal_frac: 0.05 # Skip 0.0 sentinel flag if zeros were already >=5% of baseline (dev_phase4b/).
+  sentinel_zero_in_range_min_jump: 0.45 # Min jump required to flag 0.0 when 0.0 is inside baseline min..max (Phase 5.1).
   cat_remap_min_unseen_mass: 0.15    # Min fraction of unseen tokens for category_remap detection (dev_phase4b/).
   cat_remap_min_lost_mass: 0.15      # Min lost baseline category share separating remap from addition (dev_phase4b/).
   trunc_min_coarse_frac: 0.85        # Min fraction rounded to <=d decimals to flag truncation_rounding (dev_phase4b/).

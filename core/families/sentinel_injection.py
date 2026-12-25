@@ -13,6 +13,14 @@ from core.thresholds import DEFAULT_THRESHOLDS
 KNOWN_SENTINELS: tuple[float, ...] = (-9999.0, -999.0, -99.0, -1.0, 0.0, 999.0, 9999.0, 99999.0)
 
 
+def sem_is_bounded_max(cand_val: float, ref_f: np.ndarray) -> bool:
+    """True when non-round value looks like a sensor saturation ceiling rather than a sentinel."""
+    # Canonical sentinel codes are round integers (-999, 9999); fractional ADC ceilings repeat
+    # at a non-integer hardware maximum during saturation.
+    _ = ref_f
+    return abs(cand_val - round(cand_val)) > 1e-3
+
+
 class SentinelInjectionFamily(TransformationFamily):
     name = "sentinel_injection"
     invertible = False  # Original overwritten value cannot be recovered automatically.
@@ -24,7 +32,6 @@ class SentinelInjectionFamily(TransformationFamily):
             SemanticType.TEMPERATURE,
             SemanticType.DISTANCE,
             SemanticType.HUMIDITY,
-            SemanticType.ILLUMINANCE,
             SemanticType.VOLTAGE,
             SemanticType.COUNT,
             SemanticType.UNKNOWN,
@@ -62,14 +69,40 @@ class SentinelInjectionFamily(TransformationFamily):
             return {}, float("inf")
 
         is_known = any(abs(cand_val - s) < 1e-6 for s in KNOWN_SENTINELS)
-        ref_lo, ref_hi = float(np.quantile(ref_f, 0.01)), float(np.quantile(ref_f, 0.99))
-        outside_ref = cand_val < ref_lo or cand_val > ref_hi
-
-        # Avoid flagging normal zero values when zeros were already common in the baseline.
-        if cand_val == 0.0 and ref_freq >= ft.sentinel_zero_already_normal_frac:
+        ref_min, ref_max = float(np.min(ref_f)), float(np.max(ref_f))
+        ref_med = float(np.median(ref_f))
+        # Detect sensor saturation purely from warm-up data: a value hit repeatedly at the
+        # observed warm-up maximum/minimum (e.g. bright-room lux ceiling) is saturation, not
+        # a sentinel bug. Canonical sentinels (-999, 9999, etc.) are still checked normally.
+        ref_sat_max = ref_max if int(np.sum(ref_f == ref_max)) >= 2 else None
+        ref_sat_min = ref_min if int(np.sum(ref_f == ref_min)) >= 2 else None
+        is_saturated_reading = not is_known and (
+            (ref_sat_max is not None and abs(cand_val - ref_sat_max) < 1e-6)
+            or (ref_sat_min is not None and abs(cand_val - ref_sat_min) < 1e-6)
+            or (
+                cand_val == float(np.max(new_f))
+                and cand_val > ref_max
+                and sem_is_bounded_max(cand_val, ref_f)
+            )
+        )
+        if is_saturated_reading:
             return {}, float("inf")
 
-        if not (is_known or outside_ref):
+        # Non-canonical sentinels must be extreme outliers in magnitude (not normal daytime
+        # humidity/light drifts escaping a narrow overnight warm-up range).
+        extreme_outlier = (cand_val < ref_min or cand_val > ref_max) and (
+            abs(cand_val) >= 10.0 * max(abs(ref_med), abs(ref_max), abs(ref_min), 1.0)
+        )
+
+        # Avoid flagging normal zero values when zeros were already common or inside the
+        # natural physical range of the column (e.g. calm wind = 0.0 km/h, discount = 0.0).
+        if cand_val == 0.0:
+            if ref_freq >= ft.sentinel_zero_already_normal_frac:
+                return {}, float("inf")
+            if ref_min <= 0.0 and freq_jump < ft.sentinel_zero_in_range_min_jump:
+                return {}, float("inf")
+
+        if not (is_known or extreme_outlier):
             return {}, float("inf")
 
         resid = max(0.0, 1.0 - freq_jump)

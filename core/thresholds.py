@@ -89,11 +89,13 @@ class FamilyThresholds:
     affine_unit_max_preset_residual: float
     linear_scale_min_rel_shift: float
     linear_scale_max_residual: float
+    linear_scale_min_sharpness: float
     sign_flip_max_ref_neg_frac: float
     sign_flip_min_new_neg_frac: float
     sign_flip_max_mag_residual: float
     sentinel_min_freq_jump: float
     sentinel_zero_already_normal_frac: float
+    sentinel_zero_in_range_min_jump: float
     cat_remap_min_unseen_mass: float
     cat_remap_min_lost_mass: float
     trunc_min_coarse_frac: float

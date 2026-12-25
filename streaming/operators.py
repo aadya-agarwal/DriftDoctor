@@ -88,6 +88,11 @@ class StreamConfig:
     enable_shadow_check_continuity: bool = True
     enable_segment_discovery: bool = True
     include_extended_families: bool = False
+    # Phase 5.1: monitor all numeric & categorical columns unless explicitly excluded.
+    categorical_columns: set[str] = field(default_factory=set)
+    excluded_columns: set[str] = field(
+        default_factory=lambda: {"record_id", "app_version", "service", "device_id", "moteid"}
+    )
 
 
 @dataclass
@@ -446,17 +451,24 @@ class DriftDoctorStreamOperator:
         if len(records) == 0:
             return
         for col in self.config.monitored_columns:
-            if col in win_df.columns:
-                self._cohort_buffers.setdefault(col, []).append(
-                    win_df[col].to_numpy(dtype=np.float64)
-                )
+            if col in self.config.excluded_columns or col not in win_df.columns:
+                continue
+            if col in self.config.categorical_columns or not pd.api.types.is_numeric_dtype(
+                win_df[col]
+            ):
+                continue
+            self._cohort_buffers.setdefault(col, []).append(win_df[col].to_numpy(dtype=np.float64))
         self._cohort_records.extend(records)
         self._cohort_record_count += len(records)
 
         if self._cohort_record_count >= self.config.cohort_min_records:
             cdf = pd.DataFrame(self._cohort_records)
             for col in self.config.monitored_columns:
-                if col not in cdf.columns:
+                if col in self.config.excluded_columns or col not in cdf.columns:
+                    continue
+                if col in self.config.categorical_columns or not pd.api.types.is_numeric_dtype(
+                    cdf[col]
+                ):
                     continue
                 dur_pair = self.config.duration_pairs.get(col)
                 ev_ts_arr = (
@@ -489,7 +501,11 @@ class DriftDoctorStreamOperator:
             else None
         )
         for col in self.config.monitored_columns:
-            if col not in ref_df.columns:
+            if col in self.config.excluded_columns or col not in ref_df.columns:
+                continue
+            if col in self.config.categorical_columns or not pd.api.types.is_numeric_dtype(
+                ref_df[col]
+            ):
                 continue
             dur_pair = self.config.duration_pairs.get(col)
             prof = build_profile(
@@ -844,10 +860,16 @@ class DriftDoctorStreamOperator:
                 state.warmup_records.extend(records)
                 state.warmup_windows_seen += 1
                 for col in self.config.monitored_columns:
-                    if col in win_df.columns:
-                        state.history_by_col.setdefault(col, []).append(
-                            win_df[col].to_numpy(dtype=np.float64)
-                        )
+                    if (
+                        col in self.config.excluded_columns
+                        or col not in win_df.columns
+                        or col in self.config.categorical_columns
+                        or not pd.api.types.is_numeric_dtype(win_df[col])
+                    ):
+                        continue
+                    state.history_by_col.setdefault(col, []).append(
+                        win_df[col].to_numpy(dtype=np.float64)
+                    )
                 self._maybe_update_cohort(win_df, records)
                 if state.warmup_windows_seen >= self.config.warmup_windows:
                     self._finalize_warmup(state)
@@ -869,7 +891,62 @@ class DriftDoctorStreamOperator:
         ref_df = state.ref_df if state.ref_df is not None else pd.DataFrame(state.warmup_records)
 
         for col in self.config.monitored_columns:
-            if col not in win_df.columns or col not in state.profiles:
+            if col in self.config.excluded_columns or col not in win_df.columns:
+                continue
+            # Phase 5.1: categorical monitoring (string/object + integer code columns)
+            if col in self.config.categorical_columns or not pd.api.types.is_numeric_dtype(
+                win_df[col]
+            ):
+                allowlisted_cat = (col, state.producer_key) in self.config.allowlisted_events or (
+                    col,
+                    "*",
+                ) in self.config.allowlisted_events
+                if self.config.include_extended_families and not allowlisted_cat:
+                    from core.families.category_remap import CategoryRemapFamily
+
+                    cat_p, cat_r = CategoryRemapFamily().estimate(
+                        ref_df[col].to_numpy(), win_df[col].to_numpy()
+                    )
+                    if cat_p and cat_r < 0.85:
+                        any_incident_in_window = True
+                        inc_id = f"inc-{uuid.uuid4().hex[:10]}"
+                        rule_id = f"rule-{state.producer_key}-{col}-cat-v1"
+                        inc_dict = {
+                            "incident_id": inc_id,
+                            "column_name": col,
+                            "producer_id": state.producer_key,
+                            "window_index": win_idx,
+                            "status": "open",
+                            "family": "category_remap",
+                            "parameter": cat_p,
+                            "confidence": float(max(0.0, min(0.92, 1.0 - cat_r))),
+                            "raw_confidence": float(max(0.0, min(0.92, 1.0 - cat_r))),
+                            "verdict": VerdictAction.QUARANTINE.value,
+                            "bug_likelihood": 0.85,
+                            "evidence": {
+                                "reason": "category_remap_detected",
+                                "attribution_mode": (
+                                    "single_global"
+                                    if state.producer_key == GLOBAL_PRODUCER_KEY
+                                    else "header"
+                                ),
+                                "rule_id": rule_id,
+                            },
+                        }
+                        incidents.append(inc_dict)
+                        self.all_incidents.append(inc_dict)
+                        for idx in range(n_rows):
+                            if record_status[idx] == RecordOutcome.ACCEPTED.value:
+                                record_status[idx] = RecordOutcome.HELD.value
+                                record_meta[idx] = {
+                                    "incident_id": inc_id,
+                                    "rule_id": rule_id,
+                                    "reason": "category_remap_detect_only",
+                                    "family": "category_remap",
+                                    "confidence": float(inc_dict["confidence"]),
+                                }
+                continue
+            if col not in state.profiles:
                 continue
             prof = state.profiles[col]
             col_vals = win_df[col].to_numpy(dtype=np.float64)
@@ -1142,6 +1219,63 @@ class DriftDoctorStreamOperator:
             subset_vals: np.ndarray | None = None
 
             if state.producer_key == GLOBAL_PRODUCER_KEY:
+                # Phase 5.1: headerless sign_flip check (invisible to log10(|x|) GMM!).
+                if self.config.include_extended_families:
+                    from core.families.sign_flip import SignFlipFamily
+
+                    sf_p, sf_r = SignFlipFamily().estimate(prof.sample_values, col_vals)
+                    if sf_p.get("negated") and sf_r < 0.35:
+                        neg_m = np.isfinite(col_vals) & (col_vals < 0.0)
+                        if int(neg_m.sum()) >= 5:
+                            any_incident_in_window = True
+                            inc_id = f"inc-{uuid.uuid4().hex[:10]}"
+                            rule_id = f"rule-global-{col}-signflip-v1"
+                            sf_hyp = Hypothesis(
+                                family="sign_flip",
+                                columns=[col],
+                                params=sf_p,
+                                score=0.95,
+                                prior=0.88,
+                                weighted_score=0.90,
+                                residual=float(sf_r),
+                                raw_confidence=0.92,
+                                calibrated_confidence=(
+                                    self.calibrator.transform_one(0.92) if self.calibrator else 0.92
+                                ),
+                                invertible=True,
+                            )
+                            inc_dict = {
+                                "incident_id": inc_id,
+                                "column_name": col,
+                                "producer_id": GLOBAL_PRODUCER_KEY,
+                                "window_index": win_idx,
+                                "status": "open",
+                                "family": "sign_flip",
+                                "parameter": sf_p,
+                                "confidence": float(sf_hyp.calibrated_confidence),
+                                "raw_confidence": 0.92,
+                                "verdict": VerdictAction.QUARANTINE.value,
+                                "bug_likelihood": 0.90,
+                                "evidence": {
+                                    "reason": "headerless_sign_flip_negative_mask",
+                                    "attribution_mode": "mixture",
+                                    "rule_id": rule_id,
+                                },
+                            }
+                            incidents.append(inc_dict)
+                            self.all_incidents.append(inc_dict)
+                            for idx in np.flatnonzero(neg_m):
+                                if record_status[idx] == RecordOutcome.ACCEPTED.value:
+                                    record_status[idx] = RecordOutcome.HELD.value
+                                    record_meta[idx] = {
+                                        "incident_id": inc_id,
+                                        "rule_id": rule_id,
+                                        "reason": "headerless_sign_flip_negative_value",
+                                        "family": "sign_flip",
+                                        "confidence": float(sf_hyp.calibrated_confidence),
+                                    }
+                            continue
+
                 gmm_cache = state.cached_gmm_state.get(col)
                 skip_seg_search = (not self.config.enable_segment_discovery) or (
                     gmm_cache is not None
@@ -1324,6 +1458,39 @@ class DriftDoctorStreamOperator:
                 quarantine_threshold=self.config.quarantine_threshold,
             )
             top = verdict.selected_hypothesis
+
+            # Phase 5.1: Suppress moderate/gradual linear_scale alerts that follow diurnal/
+            # seasonal cycles or move multiple healthy producers together in the same direction.
+            # Keep sharp single-producer steps, snapped constants on steps, AND sharp massive
+            # all-producer steps (e.g. FX x83.2, x0.012, x1.73+4.2).
+            if top.family == "linear_scale":
+                slope_v = float(top.params.get("slope", 1.0))
+                inter_v = float(top.params.get("intercept", 0.0))
+                sharp_v = float(top.evidence.get("step_sharpness", 0.0))
+                rel_mag = abs(slope_v - 1.0) + abs(inter_v) / max(prof.ref_scale, 1.0)
+                is_massive_sharp = sharp_v >= 0.75 and rel_mag >= 0.65
+                is_known_const = "preset" in top.params
+                # Reject gradual/seasonal movements on all datasets.
+                if sharp_v < DEFAULT_THRESHOLDS.families.linear_scale_min_sharpness and not (
+                    is_known_const and sharp_v >= 0.55
+                ):
+                    continue
+                # Require persistence/isolation on natural temperature/humidity seasonal drift
+                # unless it is a massive sharp step or a snapped conversion constant.
+                if (
+                    not is_massive_sharp
+                    and not is_known_const
+                    and str(top.evidence.get("semantic_type")) in {"temperature", "humidity"}
+                    and state.producer_key != GLOBAL_PRODUCER_KEY
+                ):
+                    peer_map = self._env_hour_deltas.get((col, win_hour), {})
+                    if len(peer_map) >= 2:
+                        peer_vals = [d for p, d in peer_map.items() if p != state.producer_key]
+                        if peer_vals:
+                            peer_med = float(np.median(peer_vals))
+                            my_delta = peer_map.get(state.producer_key, 0.0)
+                            if my_delta * peer_med > 0.0 and abs(my_delta - peer_med) < 0.35:
+                                continue
 
             # Phase 4a.1: Diurnal cycle guard for multi-decade illuminance/lux columns:
             # 1) Require |exponent| >= illuminance_min_abs_exponent.

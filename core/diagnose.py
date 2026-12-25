@@ -378,8 +378,32 @@ def diagnose_window(
             continue
         if family.name == "affine_unit" and "preset" not in params:
             continue
-        if family.name == "linear_scale" and resid >= 1.5:
-            continue
+        if family.name == "linear_scale":
+            # Phase 5.1: reject un-snapped linear_scale on gradual ramps, noisy fits, or
+            # natural indoor/outdoor temperature & humidity seasonal shifts.
+            if resid >= 1.0:
+                continue
+            slope_v = float(params.get("slope", 1.0))
+            if "preset" not in params:
+                if step_sharpness < DEFAULT_THRESHOLDS.families.linear_scale_min_sharpness:
+                    continue
+                if (
+                    sem_type in {SemanticType.TEMPERATURE, SemanticType.HUMIDITY}
+                    and abs(slope_v - 1.0) < 0.30
+                ):
+                    continue
+                # On temperature, reject pure seasonal additive shifts where |Δmed| is small
+                # relative to the column's own warm-up spread and baseline magnitude.
+                if sem_type == SemanticType.TEMPERATURE:
+                    ref_med_t = float(np.median(ref_vals))
+                    min_shift_t = max(
+                        4.0 * max(ref_profile.mad, 0.5),
+                        0.50 * max(abs(ref_med_t), 1.0),
+                    )
+                    if abs(float(np.median(diag_new)) - ref_med_t) < min_shift_t:
+                        continue
+            elif step_sharpness < 0.45:
+                continue
         if family.name == "sign_flip" and not params.get("negated"):
             continue
         if family.name in {"sentinel_injection", "truncation_rounding"} and not params:

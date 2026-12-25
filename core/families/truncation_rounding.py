@@ -73,13 +73,15 @@ class TruncationRoundingFamily(TransformationFamily):
         h_new = _decimal_counts(new_f, max_decimals=4)
 
         # Find finest decimal bucket d in {0, 1, 2} where precision collapsed into <= d.
+        # Require tighter unanimity for d=2 so natural 2-decimal sensor quantization isn't flagged.
         best_d = -1
         best_gain = 0.0
         for d in (0, 1, 2):
             ref_coarse = float(np.sum(h_ref[: d + 1]))
             new_coarse = float(np.sum(h_new[: d + 1]))
             gain = new_coarse - ref_coarse
-            if new_coarse >= ft.trunc_min_coarse_frac and gain >= ft.trunc_min_coarse_gain:
+            min_frac = 0.96 if d == 2 else ft.trunc_min_coarse_frac
+            if new_coarse >= min_frac and gain >= ft.trunc_min_coarse_gain:
                 best_d = d
                 best_gain = gain
                 break
